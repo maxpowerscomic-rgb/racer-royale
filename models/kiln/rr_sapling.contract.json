@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_sapling",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 2.5869,
+    "height": 4.4725,
+    "depth": 2.0822
+  },
+  "bounds": {
+    "min": [
+      -1.2932,
+      -0.0036,
+      -0.844
+    ],
+    "max": [
+      1.2937,
+      4.4689,
+      1.2382
+    ]
+  },
+  "triangles": 260,
+  "files": {
+    "model": "rr_sapling.glb",
+    "source": "rr_sapling.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "stem",
+      "swatch": "wood_light",
+      "finish": "standard",
+      "triangles": 40,
+      "min": [
+        -0.114,
+        -0.0036,
+        -0.0951
+      ],
+      "max": [
+        0.1333,
+        3.7061,
+        0.1134
+      ]
+    },
+    {
+      "name": "leaves",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 220,
+      "min": [
+        -1.2932,
+        3.1992,
+        -0.844
+      ],
+      "max": [
+        1.2937,
+        4.4689,
+        1.2382
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrSapling = await kiln.load(new GLTFLoader(), './assets/rr_sapling.glb');   // 2.5869 x 4.4725 x 2.0822 m, faces +Z, stands on y = 0\nscene.add(rrSapling);\nkiln.part(rrSapling, 'stem');   // any part by name"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "kiln": 1,
+  "type": "surface",
+  "name": "rr_mud",
+  "about": "Wet glossy mud with puddles",
+  "source": "surfaces/rr_mud.surface.kiln.js",
+  "tile": {
+    "metres": 4,
+    "note": "one copy of the texture covers this many metres on a side"
+  },
+  "sizes": [
+    1024,
+    512
+  ],
+  "seed": 71,
+  "palette": {
+    "deep": "#4e3226",
+    "base": "#6e4c34",
+    "light": "#8d6448",
+    "sheen": "#b48a6a",
+    "water": "#5f5056",
+    "rim": "#7a5a44"
+  },
+  "maps": {
+    "color": {
+      "colorSpace": "srgb",
+      "note": "base colour, light and shade painted in (coloured cavities, lit crests)"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "convention": "OpenGL (+Y green), tangent space, v up the image: Three.js normalMap as is",
+      "bump": 1.3
+    },
+    "roughness": {
+      "colorSpace": "linear"
+    },
+    "height": {
+      "colorSpace": "linear",
+      "note": "0..1 between the variant's height range in metres (variants[].height)"
+    },
+    "ao": {
+      "colorSpace": "linear",
+      "note": "ambient occlusion from the height"
+    },
+    "orh": {
+      "colorSpace": "linear",
+      "r": "ao",
+      "g": "roughness",
+      "b": "height",
+      "note": "one image for games: aoMap reads R, roughnessMap reads G. Not a metalness map."
+    }
+  },
+  "files": {
+    "color": "rr_mud-v{variant}-color-{size}.webp",
+    "normal": "rr_mud-v{variant}-normal-{size}.webp",
+    "roughness": "rr_mud-v{variant}-roughness-{size}.webp",
+    "height": "rr_mud-v{variant}-height-{size}.webp",
+    "ao": "rr_mud-v{variant}-ao-{size}.webp",
+    "orh": "rr_mud-v{variant}-orh-{size}.webp"
+  },
+  "masters": "rr_mud-v{variant}-{map}-1024.png",
+  "variants": [
+    {
+      "n": 1,
+      "seed": 71000,
+      "mean": {
+        "color": "#805b42",
+        "roughness": 0.358,
+        "ao": 0.994
+      },
+      "height": [
+        0.0062,
+        0.0274
+      ]
+    },
+    {
+      "n": 2,
+      "seed": 71001,
+      "mean": {
+        "color": "#815c43",
+        "roughness": 0.355,
+        "ao": 0.993
+      },
+      "height": [
+        0.0062,
+        0.0289
+      ]
+    },
+    {
+      "n": 3,
+      "seed": 71002,
+      "mean": {
+        "color": "#845e44",
+        "roughness": 0.36,
+        "ao": 0.993
+      },
+      "height": [
+        0.0062,
+        0.0292
+      ]
+    }
+  ],
+  "mean": {
+    "color": "#805b42",
+    "roughness": 0.358,
+    "ao": 0.994
+  },
+  "tiling": {
+    "seamless": true,
+    "rotate": true,
+    "fade": [
+      32,
+      112
+    ],
+    "runtime": "kiln-surface.js",
+    "note": "rotate is off for surfaces with a direction (ripples, strata, tyre wear)"
+  },
+  "review": {
+    "score": 82,
+    "seams": 0.95,
+    "repeat": 3.6,
+    "repeatGrazing": 4.38,
+    "structure": 0.001,
+    "contrast": 18.1,
+    "normal": 0.038
+  },
+  "usage": {
+    "threejs": "import { loadKilnSurface, applyKilnSurface } from './kiln-surface.js';\nconst rrMud = await loadKilnSurface('./rr_mud.contract.json');   // smallest exported size, variant 1\nconst ground = new THREE.MeshStandardMaterial();\napplyKilnSurface(ground, rrMud, { mapping: 'world', fade: [32, 112] });   // world X/Z, 4 m per tile, stochastic, fades to the mean far away\n// keep your own colours and borrow the detail:  applyKilnSurface(mat, rrMud, { mode: 'detail' })\n// plain Three.js: map = color (sRGB), normalMap = normal, roughnessMap = aoMap = orh, texture.repeat = metres / 4"
+  },
+  "exported": {
+    "sizes": [
+      512
+    ],
+    "maps": [
+      "color",
+      "normal",
+      "orh"
+    ],
+    "files": {
+      "color": "rr_mud-v{variant}-color-{size}.webp",
+      "normal": "rr_mud-v{variant}-normal-{size}.webp",
+      "orh": "rr_mud-v{variant}-orh-{size}.webp"
+    }
+  }
+}

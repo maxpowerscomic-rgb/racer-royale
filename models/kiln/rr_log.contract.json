@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_log",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 7.0386,
+    "height": 1.4904,
+    "depth": 1.2148
+  },
+  "bounds": {
+    "min": [
+      -3.5181,
+      0,
+      -0.5986
+    ],
+    "max": [
+      3.5206,
+      1.4904,
+      0.6162
+    ]
+  },
+  "triangles": 386,
+  "files": {
+    "model": "rr_log.glb",
+    "source": "rr_log.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "ends",
+      "swatch": "wood_light",
+      "finish": "standard",
+      "triangles": 192,
+      "min": [
+        -3.502,
+        0.0086,
+        -0.4114
+      ],
+      "max": [
+        3.502,
+        0.8314,
+        0.4114
+      ]
+    },
+    {
+      "name": "log",
+      "swatch": "bark",
+      "finish": "standard",
+      "triangles": 194,
+      "min": [
+        -3.5181,
+        0,
+        -0.5986
+      ],
+      "max": [
+        3.5206,
+        1.4904,
+        0.6162
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrLog = await kiln.load(new GLTFLoader(), './assets/rr_log.glb');   // 7.0386 x 1.4904 x 1.2148 m, faces +Z, stands on y = 0\nscene.add(rrLog);\nkiln.part(rrLog, 'ends');   // any part by name"
+  }
+}

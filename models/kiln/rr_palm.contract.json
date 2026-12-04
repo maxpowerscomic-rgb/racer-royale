@@ -1,0 +1,221 @@
+{
+  "kiln": 1,
+  "name": "rr_palm",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 8.3895,
+    "height": 8.9138,
+    "depth": 9.2393
+  },
+  "bounds": {
+    "min": [
+      -3.4212,
+      0,
+      -4.1004
+    ],
+    "max": [
+      4.9682,
+      8.9138,
+      5.1389
+    ]
+  },
+  "triangles": 750,
+  "files": {
+    "model": "rr_palm.glb",
+    "source": "rr_palm.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "wood",
+      "finish": "standard",
+      "triangles": 222,
+      "min": [
+        -0.4291,
+        0,
+        -0.3997
+      ],
+      "max": [
+        1.0633,
+        8.4312,
+        0.4291
+      ]
+    },
+    {
+      "name": "frond_0",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        1.1452,
+        7.2912,
+        -0.4167
+      ],
+      "max": [
+        4.9682,
+        8.9138,
+        0.7167
+      ]
+    },
+    {
+      "name": "frond_1",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        1.0531,
+        7.2907,
+        0.3422
+      ],
+      "max": [
+        3.7456,
+        8.9138,
+        3.7221
+      ]
+    },
+    {
+      "name": "frond_2",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        0.6411,
+        7.2903,
+        0.3925
+      ],
+      "max": [
+        1.9224,
+        8.9138,
+        5.1389
+      ]
+    },
+    {
+      "name": "frond_3",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        -1.7935,
+        7.2912,
+        0.3338
+      ],
+      "max": [
+        0.7376,
+        8.9138,
+        3.1988
+      ]
+    },
+    {
+      "name": "frond_4",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        -3.3916,
+        7.2907,
+        0.0816
+      ],
+      "max": [
+        0.669,
+        8.9138,
+        1.712
+      ]
+    },
+    {
+      "name": "frond_5",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        -3.4212,
+        7.2903,
+        -2.4938
+      ],
+      "max": [
+        0.69,
+        8.9138,
+        0.0215
+      ]
+    },
+    {
+      "name": "frond_6",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        -1.1341,
+        7.2912,
+        -3.3732
+      ],
+      "max": [
+        0.8087,
+        8.9138,
+        -0.0624
+      ]
+    },
+    {
+      "name": "frond_7",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        0.8622,
+        7.2907,
+        -4.1004
+      ],
+      "max": [
+        2.5708,
+        8.9138,
+        -0.0787
+      ]
+    },
+    {
+      "name": "frond_8",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 48,
+      "min": [
+        1.0886,
+        7.2903,
+        -3.1063
+      ],
+      "max": [
+        4.7807,
+        8.9138,
+        -0.0083
+      ]
+    },
+    {
+      "name": "nuts",
+      "swatch": "wood_dark",
+      "finish": "standard",
+      "triangles": 96,
+      "min": [
+        0.53,
+        7.93,
+        -0.3298
+      ],
+      "max": [
+        1.42,
+        8.37,
+        0.6298
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrPalm = await kiln.load(new GLTFLoader(), './assets/rr_palm.glb');   // 8.3895 x 8.9138 x 9.2393 m, faces +Z, stands on y = 0\nscene.add(rrPalm);\nkiln.part(rrPalm, 'trunk');   // any part by name"
+  }
+}

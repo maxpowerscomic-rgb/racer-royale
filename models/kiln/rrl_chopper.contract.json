@@ -1,0 +1,418 @@
+{
+  "kiln": 1,
+  "name": "rrl_chopper",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 10.6,
+    "height": 3.49,
+    "depth": 11.905
+  },
+  "bounds": {
+    "min": [
+      -5.3,
+      0.11,
+      -7.005
+    ],
+    "max": [
+      5.3,
+      3.6,
+      4.9
+    ]
+  },
+  "triangles": 2828,
+  "files": {
+    "model": "rrl_chopper.glb",
+    "source": "rrl_chopper.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 1400,
+      "min": [
+        -1.0466,
+        0.5542,
+        -6.3974
+      ],
+      "max": [
+        1.0461,
+        2.5458,
+        2.2476
+      ]
+    },
+    {
+      "name": "canopy",
+      "swatch": "navy",
+      "finish": "glass",
+      "triangles": 200,
+      "min": [
+        -0.98,
+        0.97,
+        0
+      ],
+      "max": [
+        0.98,
+        2.69,
+        2.3
+      ]
+    },
+    {
+      "name": "belly_stripe",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 92,
+      "min": [
+        -1.09,
+        0.93,
+        -1.65
+      ],
+      "max": [
+        1.09,
+        1.27,
+        1.25
+      ]
+    },
+    {
+      "name": "trim",
+      "swatch": "gold",
+      "finish": "polished",
+      "triangles": 92,
+      "min": [
+        -1.1,
+        1.31,
+        -1.5
+      ],
+      "max": [
+        1.1,
+        1.41,
+        1.1
+      ]
+    },
+    {
+      "name": "engine",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 92,
+      "min": [
+        -0.5,
+        2.33,
+        -1.6
+      ],
+      "max": [
+        0.5,
+        2.88,
+        0.4
+      ]
+    },
+    {
+      "name": "mast",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 36,
+      "min": [
+        -0.12,
+        2.8,
+        -0.5141
+      ],
+      "max": [
+        0.12,
+        3.4,
+        -0.2859
+      ]
+    },
+    {
+      "name": "tail_fin",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 28,
+      "min": [
+        -0.07,
+        2,
+        -6.5
+      ],
+      "max": [
+        0.07,
+        3.6,
+        -5.1
+      ]
+    },
+    {
+      "name": "stabiliser",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 92,
+      "min": [
+        -0.9,
+        1.93,
+        -5.45
+      ],
+      "max": [
+        0.9,
+        2.03,
+        -4.95
+      ]
+    },
+    {
+      "name": "skids",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 208,
+      "min": [
+        -0.92,
+        0.11,
+        -1.6
+      ],
+      "max": [
+        0.92,
+        1.0054,
+        2.1401
+      ]
+    },
+    {
+      "name": "camera_mount",
+      "swatch": "iron_dark",
+      "finish": "standard",
+      "triangles": 28,
+      "min": [
+        -0.12,
+        0.5,
+        1.43
+      ],
+      "max": [
+        0.12,
+        0.75,
+        1.67
+      ]
+    },
+    {
+      "name": "camera_ball",
+      "swatch": "black",
+      "finish": "glossy",
+      "triangles": 128,
+      "min": [
+        -0.32,
+        0.13,
+        1.28
+      ],
+      "max": [
+        0.32,
+        0.77,
+        1.92
+      ]
+    },
+    {
+      "name": "lens",
+      "swatch": "glow_cyan",
+      "finish": "glow",
+      "triangles": 44,
+      "min": [
+        -0.13,
+        0.29,
+        1.88
+      ],
+      "max": [
+        0.13,
+        0.55,
+        1.96
+      ]
+    },
+    {
+      "name": "rotor",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 364,
+      "min": [
+        -5.3,
+        3.28,
+        -5.7
+      ],
+      "max": [
+        5.3,
+        3.5,
+        4.9
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          0,
+          3.4,
+          -0.4
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:rotor"
+      }
+    },
+    {
+      "name": "tail_rotor",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 24,
+      "min": [
+        0.155,
+        2.34,
+        -7.005
+      ],
+      "max": [
+        0.205,
+        2.66,
+        -5.495
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          0.18,
+          2.5,
+          -6.25
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:tail_rotor"
+      }
+    }
+  ],
+  "groups": [],
+  "joints": [
+    {
+      "part": "rotor",
+      "type": "spin",
+      "pivot": [
+        0,
+        3.4,
+        -0.4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:rotor"
+    },
+    {
+      "part": "tail_rotor",
+      "type": "spin",
+      "pivot": [
+        0.18,
+        2.5,
+        -6.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:tail_rotor"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "camera",
+      "node": "anchor_camera",
+      "at": [
+        0,
+        0.42,
+        1.95
+      ],
+      "rot": [
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "rotor_hub",
+      "node": "anchor_rotor_hub",
+      "at": [
+        0,
+        3.4,
+        -0.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "logo_left",
+      "node": "anchor_logo_left",
+      "at": [
+        0.08,
+        2.75,
+        -6.4
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "name": "logo_right",
+      "node": "anchor_logo_right",
+      "at": [
+        -0.08,
+        2.75,
+        -6.4
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    }
+  ],
+  "options": [],
+  "states": [
+    {
+      "state": "off",
+      "label": "off",
+      "spin": {
+        "rotor": 0,
+        "tail_rotor": 0
+      }
+    },
+    {
+      "state": "flying",
+      "label": "flying",
+      "spin": {
+        "rotor": 6,
+        "tail_rotor": 18
+      }
+    }
+  ],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrlChopper = await kiln.load(new GLTFLoader(), './assets/rrl_chopper.glb');   // 10.6 x 3.49 x 11.905 m, faces +Z, stands on y = 0\nscene.add(rrlChopper);\nkiln.move(rrlChopper, 'rotor', 1);   // 0 = closed or rest, 1 = fully one turn\nkiln.anchor(rrlChopper, 'camera').add(heldThing);   // attach something at a named point\nkiln.state(rrlChopper, 'off');   // states: off, flying\nkiln.part(rrlChopper, 'body');   // any part by name"
+  }
+}

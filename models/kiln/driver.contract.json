@@ -1,0 +1,230 @@
+{
+  "kiln": 1,
+  "name": "driver",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 0.6481,
+    "height": 0.9274,
+    "depth": 1.0155
+  },
+  "bounds": {
+    "min": [
+      -0.3234,
+      -0.0022,
+      -0.2196
+    ],
+    "max": [
+      0.3247,
+      0.9252,
+      0.796
+    ]
+  },
+  "triangles": 3120,
+  "files": {
+    "model": "driver.glb",
+    "source": "driver.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "suit",
+      "swatch": "white",
+      "finish": "satin",
+      "triangles": 1292,
+      "min": [
+        -0.3234,
+        0.0003,
+        -0.2086
+      ],
+      "max": [
+        0.3247,
+        0.8487,
+        0.7831
+      ]
+    },
+    {
+      "name": "jacket",
+      "swatch": "red",
+      "finish": "satin",
+      "triangles": 460,
+      "min": [
+        -0.2897,
+        0.1405,
+        -0.2196
+      ],
+      "max": [
+        0.2897,
+        0.6626,
+        0.0903
+      ]
+    },
+    {
+      "name": "leg_stripes",
+      "swatch": "red",
+      "finish": "satin",
+      "triangles": 160,
+      "min": [
+        -0.22,
+        0.1572,
+        0.038
+      ],
+      "max": [
+        0.22,
+        0.3109,
+        0.4109
+      ]
+    },
+    {
+      "name": "gloves",
+      "swatch": "red",
+      "finish": "satin",
+      "triangles": 340,
+      "min": [
+        -0.2962,
+        0.322,
+        0.1937
+      ],
+      "max": [
+        0.2954,
+        0.5448,
+        0.4538
+      ]
+    },
+    {
+      "name": "boots",
+      "swatch": "black",
+      "finish": "satin",
+      "triangles": 260,
+      "min": [
+        -0.2206,
+        -0.0022,
+        0.4769
+      ],
+      "max": [
+        0.2209,
+        0.225,
+        0.796
+      ]
+    },
+    {
+      "name": "helmet",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 386,
+      "min": [
+        -0.152,
+        0.625,
+        -0.1942
+      ],
+      "max": [
+        0.152,
+        0.9216,
+        0.1342
+      ]
+    },
+    {
+      "name": "helmet_stripe",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 82,
+      "min": [
+        -0.032,
+        0.745,
+        -0.1979
+      ],
+      "max": [
+        0.032,
+        0.9252,
+        0.04
+      ]
+    },
+    {
+      "name": "visor",
+      "swatch": "black",
+      "finish": "glossy",
+      "triangles": 140,
+      "min": [
+        -0.135,
+        0.71,
+        -0.025
+      ],
+      "max": [
+        0.135,
+        0.795,
+        0.1396
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [
+    {
+      "name": "seat",
+      "node": "anchor_seat",
+      "at": [
+        0,
+        0.04,
+        -0.04
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "head",
+      "node": "anchor_head",
+      "at": [
+        0,
+        0.765,
+        -0.03
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "hand_right",
+      "node": "anchor_hand_right",
+      "at": [
+        -0.185,
+        0.45,
+        0.36
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "hand_left",
+      "node": "anchor_hand_left",
+      "at": [
+        0.185,
+        0.45,
+        0.36
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst driver = await kiln.load(new GLTFLoader(), './assets/driver.glb');   // 0.6481 x 0.9274 x 1.0155 m, faces +Z, stands on y = 0\nscene.add(driver);\nkiln.anchor(driver, 'seat').add(heldThing);   // attach something at a named point\nkiln.part(driver, 'suit');   // any part by name"
+  }
+}

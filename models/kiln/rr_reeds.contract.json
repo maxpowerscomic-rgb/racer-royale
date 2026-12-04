@@ -1,0 +1,429 @@
+{
+  "kiln": 1,
+  "name": "rr_reeds",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 1.8506,
+    "height": 2.1772,
+    "depth": 1.7002
+  },
+  "bounds": {
+    "min": [
+      -0.9038,
+      -0.0172,
+      -0.9466
+    ],
+    "max": [
+      0.9468,
+      2.16,
+      0.7536
+    ]
+  },
+  "triangles": 472,
+  "files": {
+    "model": "rr_reeds.glb",
+    "source": "rr_reeds.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "blade_0",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        0.0613,
+        -0.0125,
+        -0.012
+      ],
+      "max": [
+        0.4781,
+        1.1039,
+        0
+      ]
+    },
+    {
+      "name": "blade_1",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.5653,
+        -0.0085,
+        0.2347
+      ],
+      "max": [
+        -0.2098,
+        1.3127,
+        0.5105
+      ]
+    },
+    {
+      "name": "blade_2",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.0373,
+        -0.0022,
+        -0.689
+      ],
+      "max": [
+        0.0827,
+        1.5203,
+        -0.2588
+      ]
+    },
+    {
+      "name": "blade_3",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        0.0347,
+        -0.0064,
+        0.1111
+      ],
+      "max": [
+        0.389,
+        1.732,
+        0.4964
+      ]
+    },
+    {
+      "name": "blade_4",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.9038,
+        -0.0156,
+        -0.1603
+      ],
+      "max": [
+        -0.336,
+        1.2446,
+        -0.0689
+      ]
+    },
+    {
+      "name": "blade_5",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        0.1902,
+        -0.0123,
+        -0.4553
+      ],
+      "max": [
+        0.7211,
+        1.4537,
+        -0.1567
+      ]
+    },
+    {
+      "name": "blade_6",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.2114,
+        -0.0035,
+        0.1718
+      ],
+      "max": [
+        0.0106,
+        1.6611,
+        0.7536
+      ]
+    },
+    {
+      "name": "blade_7",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.4995,
+        -0.0089,
+        -0.9466
+      ],
+      "max": [
+        -0.1412,
+        1.1724,
+        -0.3832
+      ]
+    },
+    {
+      "name": "blade_8",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        0.2525,
+        -0.0172,
+        0.1013
+      ],
+      "max": [
+        0.9468,
+        1.3849,
+        0.3438
+      ]
+    },
+    {
+      "name": "blade_9",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.872,
+        -0.0157,
+        0.0739
+      ],
+      "max": [
+        -0.1501,
+        1.5946,
+        0.3575
+      ]
+    },
+    {
+      "name": "blade_10",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.0089,
+        -0.0052,
+        -0.4274
+      ],
+      "max": [
+        0.208,
+        1.1016,
+        -0.1077
+      ]
+    },
+    {
+      "name": "blade_11",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        0.0494,
+        -0.0034,
+        0.3365
+      ],
+      "max": [
+        0.2349,
+        1.3111,
+        0.7207
+      ]
+    },
+    {
+      "name": "blade_12",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.6055,
+        -0.0096,
+        -0.3477
+      ],
+      "max": [
+        -0.1657,
+        1.523,
+        -0.1295
+      ]
+    },
+    {
+      "name": "blade_13",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        0.0923,
+        -0.0104,
+        -0.136
+      ],
+      "max": [
+        0.6188,
+        1.7333,
+        -0.0329
+      ]
+    },
+    {
+      "name": "blade_14",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.5319,
+        -0.0089,
+        0.3155
+      ],
+      "max": [
+        -0.1707,
+        1.2426,
+        0.7453
+      ]
+    },
+    {
+      "name": "blade_15",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 18,
+      "min": [
+        -0.1176,
+        -0.0029,
+        -0.8396
+      ],
+      "max": [
+        0.022,
+        1.4505,
+        -0.2921
+      ]
+    },
+    {
+      "name": "stalk_0",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 16,
+      "min": [
+        0.1182,
+        -0.0018,
+        0.0384
+      ],
+      "max": [
+        0.2962,
+        1.5018,
+        0.1368
+      ]
+    },
+    {
+      "name": "cattail_0",
+      "swatch": "wood",
+      "finish": "standard",
+      "triangles": 30,
+      "min": [
+        0.2237,
+        1.4,
+        0.055
+      ],
+      "max": [
+        0.3413,
+        1.8,
+        0.1786
+      ]
+    },
+    {
+      "name": "stalk_1",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 16,
+      "min": [
+        -0.1714,
+        -0.0016,
+        0.1095
+      ],
+      "max": [
+        -0.0557,
+        1.6216,
+        0.2789
+      ]
+    },
+    {
+      "name": "cattail_1",
+      "swatch": "wood",
+      "finish": "standard",
+      "triangles": 30,
+      "min": [
+        -0.204,
+        1.52,
+        0.1971
+      ],
+      "max": [
+        -0.0865,
+        1.92,
+        0.3208
+      ]
+    },
+    {
+      "name": "stalk_2",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 16,
+      "min": [
+        -0.2572,
+        -0.0014,
+        -0.2035
+      ],
+      "max": [
+        -0.0987,
+        1.7414,
+        -0.0718
+      ]
+    },
+    {
+      "name": "cattail_2",
+      "swatch": "wood",
+      "finish": "standard",
+      "triangles": 30,
+      "min": [
+        -0.2899,
+        1.64,
+        -0.2454
+      ],
+      "max": [
+        -0.1723,
+        2.04,
+        -0.1217
+      ]
+    },
+    {
+      "name": "stalk_3",
+      "swatch": "moss",
+      "finish": "standard",
+      "triangles": 16,
+      "min": [
+        0.0863,
+        -0.0011,
+        -0.2316
+      ],
+      "max": [
+        0.2326,
+        1.8611,
+        -0.0859
+      ]
+    },
+    {
+      "name": "cattail_3",
+      "swatch": "wood",
+      "finish": "standard",
+      "triangles": 30,
+      "min": [
+        0.16,
+        1.76,
+        -0.2735
+      ],
+      "max": [
+        0.2776,
+        2.16,
+        -0.1498
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrReeds = await kiln.load(new GLTFLoader(), './assets/rr_reeds.glb');   // 1.8506 x 2.1772 x 1.7002 m, faces +Z, stands on y = 0\nscene.add(rrReeds);\nkiln.part(rrReeds, 'blade_0');   // any part by name"
+  }
+}

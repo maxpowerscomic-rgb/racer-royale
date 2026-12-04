@@ -1,0 +1,148 @@
+{
+  "kiln": 1,
+  "type": "surface",
+  "name": "rr_asphalt",
+  "about": "Warm stylised asphalt",
+  "source": "surfaces/rr_asphalt.surface.kiln.js",
+  "tile": {
+    "metres": 4,
+    "note": "one copy of the texture covers this many metres on a side"
+  },
+  "sizes": [
+    1024,
+    512
+  ],
+  "seed": 53,
+  "palette": {
+    "light": "#c0a8a4",
+    "base": "#a99294",
+    "dark": "#937b84",
+    "chip": "#e0cbc2",
+    "chipWarm": "#d9a58e",
+    "chipDark": "#7b6472",
+    "tar": "#6a5466",
+    "crack": "#5a4558"
+  },
+  "maps": {
+    "color": {
+      "colorSpace": "srgb",
+      "note": "base colour, light and shade painted in (coloured cavities, lit crests)"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "convention": "OpenGL (+Y green), tangent space, v up the image: Three.js normalMap as is",
+      "bump": 1.8
+    },
+    "roughness": {
+      "colorSpace": "linear"
+    },
+    "height": {
+      "colorSpace": "linear",
+      "note": "0..1 between the variant's height range in metres (variants[].height)"
+    },
+    "ao": {
+      "colorSpace": "linear",
+      "note": "ambient occlusion from the height"
+    },
+    "orh": {
+      "colorSpace": "linear",
+      "r": "ao",
+      "g": "roughness",
+      "b": "height",
+      "note": "one image for games: aoMap reads R, roughnessMap reads G. Not a metalness map."
+    }
+  },
+  "files": {
+    "color": "rr_asphalt-v{variant}-color-{size}.webp",
+    "normal": "rr_asphalt-v{variant}-normal-{size}.webp",
+    "roughness": "rr_asphalt-v{variant}-roughness-{size}.webp",
+    "height": "rr_asphalt-v{variant}-height-{size}.webp",
+    "ao": "rr_asphalt-v{variant}-ao-{size}.webp",
+    "orh": "rr_asphalt-v{variant}-orh-{size}.webp"
+  },
+  "masters": "rr_asphalt-v{variant}-{map}-1024.png",
+  "variants": [
+    {
+      "n": 1,
+      "seed": 53000,
+      "mean": {
+        "color": "#a89193",
+        "roughness": 0.756,
+        "ao": 0.996
+      },
+      "height": [
+        -0.002,
+        0.0038
+      ]
+    },
+    {
+      "n": 2,
+      "seed": 53001,
+      "mean": {
+        "color": "#a89193",
+        "roughness": 0.755,
+        "ao": 0.995
+      },
+      "height": [
+        -0.0019,
+        0.0041
+      ]
+    },
+    {
+      "n": 3,
+      "seed": 53002,
+      "mean": {
+        "color": "#a89193",
+        "roughness": 0.756,
+        "ao": 0.995
+      },
+      "height": [
+        -0.0019,
+        0.0039
+      ]
+    }
+  ],
+  "mean": {
+    "color": "#a89193",
+    "roughness": 0.756,
+    "ao": 0.996
+  },
+  "tiling": {
+    "seamless": true,
+    "rotate": true,
+    "fade": [
+      32,
+      112
+    ],
+    "runtime": "kiln-surface.js",
+    "note": "rotate is off for surfaces with a direction (ripples, strata, tyre wear)"
+  },
+  "review": {
+    "score": 86,
+    "seams": 0.65,
+    "repeat": 1.06,
+    "repeatGrazing": 1.23,
+    "structure": 0.065,
+    "contrast": 7.7,
+    "normal": 0.035,
+    "palette": 18.3
+  },
+  "usage": {
+    "threejs": "import { loadKilnSurface, applyKilnSurface } from './kiln-surface.js';\nconst rrAsphalt = await loadKilnSurface('./rr_asphalt.contract.json');   // smallest exported size, variant 1\nconst ground = new THREE.MeshStandardMaterial();\napplyKilnSurface(ground, rrAsphalt, { mapping: 'world', fade: [32, 112] });   // world X/Z, 4 m per tile, stochastic, fades to the mean far away\n// keep your own colours and borrow the detail:  applyKilnSurface(mat, rrAsphalt, { mode: 'detail' })\n// plain Three.js: map = color (sRGB), normalMap = normal, roughnessMap = aoMap = orh, texture.repeat = metres / 4"
+  },
+  "exported": {
+    "sizes": [
+      512
+    ],
+    "maps": [
+      "color",
+      "normal",
+      "orh"
+    ],
+    "files": {
+      "color": "rr_asphalt-v{variant}-color-{size}.webp",
+      "normal": "rr_asphalt-v{variant}-normal-{size}.webp",
+      "orh": "rr_asphalt-v{variant}-orh-{size}.webp"
+    }
+  }
+}

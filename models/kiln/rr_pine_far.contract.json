@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_pine_far",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 5.893,
+    "height": 14.3,
+    "depth": 6.0446
+  },
+  "bounds": {
+    "min": [
+      -2.793,
+      0,
+      -3.0223
+    ],
+    "max": [
+      3.1,
+      14.3,
+      3.0223
+    ]
+  },
+  "triangles": 100,
+  "files": {
+    "model": "rr_pine_far.glb",
+    "source": "rr_pine_far.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "bark",
+      "finish": "standard",
+      "triangles": 16,
+      "min": [
+        -0.3074,
+        0,
+        -0.3614
+      ],
+      "max": [
+        0.38,
+        2.7,
+        0.3614
+      ]
+    },
+    {
+      "name": "tiers",
+      "swatch": "forest",
+      "finish": "standard",
+      "triangles": 84,
+      "min": [
+        -2.793,
+        2.25,
+        -3.0223
+      ],
+      "max": [
+        3.1,
+        14.3,
+        3.0223
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrPineFar = await kiln.load(new GLTFLoader(), './assets/rr_pine_far.glb');   // 5.893 x 14.3 x 6.0446 m, faces +Z, stands on y = 0\nscene.add(rrPineFar);\nkiln.part(rrPineFar, 'trunk');   // any part by name"
+  }
+}

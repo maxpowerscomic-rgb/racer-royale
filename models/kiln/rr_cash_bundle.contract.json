@@ -1,0 +1,109 @@
+{
+  "kiln": 1,
+  "name": "rr_cash_bundle",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 1.46,
+    "height": 0.8,
+    "depth": 0.96
+  },
+  "bounds": {
+    "min": [
+      -0.73,
+      0,
+      -0.48
+    ],
+    "max": [
+      0.73,
+      0.8,
+      0.48
+    ]
+  },
+  "triangles": 936,
+  "files": {
+    "model": "rr_cash_bundle.glb",
+    "source": "rr_cash_bundle.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "notes",
+      "swatch": "green",
+      "finish": "satin",
+      "triangles": 92,
+      "min": [
+        -0.7,
+        0.012,
+        -0.45
+      ],
+      "max": [
+        0.7,
+        0.712,
+        0.45
+      ]
+    },
+    {
+      "name": "edges",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 184,
+      "min": [
+        -0.72,
+        0.2,
+        -0.47
+      ],
+      "max": [
+        0.72,
+        0.53,
+        0.47
+      ]
+    },
+    {
+      "name": "straps",
+      "swatch": "gold",
+      "finish": "metal",
+      "triangles": 380,
+      "min": [
+        -0.73,
+        0,
+        -0.48
+      ],
+      "max": [
+        0.73,
+        0.74,
+        0.48
+      ]
+    },
+    {
+      "name": "seal",
+      "swatch": "gold",
+      "finish": "metal",
+      "triangles": 280,
+      "min": [
+        -0.3,
+        0.7,
+        -0.2925
+      ],
+      "max": [
+        0.3,
+        0.8,
+        0.2925
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrCashBundle = await kiln.load(new GLTFLoader(), './assets/rr_cash_bundle.glb');   // 1.46 x 0.8 x 0.96 m, faces +Z, stands on y = 0\nscene.add(rrCashBundle);\nkiln.part(rrCashBundle, 'notes');   // any part by name"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "kiln": 1,
+  "name": "cargo_chute",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "where the hand grips it"
+  },
+  "size": {
+    "width": 5.16,
+    "height": 4.6384,
+    "depth": 5.16
+  },
+  "bounds": {
+    "min": [
+      -2.58,
+      0.0697,
+      -2.58
+    ],
+    "max": [
+      2.58,
+      4.7081,
+      2.58
+    ]
+  },
+  "triangles": 1104,
+  "files": {
+    "model": "cargo_chute.glb",
+    "source": "cargo_chute.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "canopy",
+      "swatch": "white",
+      "finish": "satin",
+      "triangles": 896,
+      "min": [
+        -2.58,
+        3.35,
+        -2.58
+      ],
+      "max": [
+        2.58,
+        4.7081,
+        2.58
+      ]
+    },
+    {
+      "name": "lines",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 88,
+      "min": [
+        -2.4918,
+        0.0761,
+        -2.4918
+      ],
+      "max": [
+        2.4918,
+        3.4339,
+        2.4918
+      ]
+    },
+    {
+      "name": "ring",
+      "swatch": "iron_dark",
+      "finish": "metal",
+      "triangles": 120,
+      "min": [
+        -0.145,
+        0.0697,
+        -0.1379
+      ],
+      "max": [
+        0.145,
+        0.1303,
+        0.1379
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst cargoChute = await kiln.load(new GLTFLoader(), './assets/cargo_chute.glb');   // 5.16 x 4.6384 x 5.16 m, faces +Z, stands on y = 0\nscene.add(cargoChute);\nkiln.part(cargoChute, 'canopy');   // any part by name"
+  }
+}

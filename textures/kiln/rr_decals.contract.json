@@ -1,0 +1,371 @@
+{
+  "kiln": 1,
+  "type": "decals",
+  "name": "rr_decals",
+  "about": "Car wear, dirt, skids, cracks, stains and badges",
+  "source": "surfaces/rr_decals.decals.kiln.js",
+  "sizes": [
+    1024,
+    512
+  ],
+  "palette": {
+    "bare": "#d2cbc6",
+    "deep": "#7d7470",
+    "burr": "#fbfaf7",
+    "dirt": "#dcaa7e",
+    "dirtDark": "#a5714f",
+    "mud": "#5d3d2b",
+    "mudDry": "#8a6246",
+    "rubber": "#3a3036",
+    "crack": "#7a5459",
+    "crackHalo": "#b98d88",
+    "oil": "#3b2d39",
+    "oilRim": "#5c4250",
+    "dust": "#e8c3a0"
+  },
+  "maps": {
+    "color": {
+      "colorSpace": "srgb",
+      "alpha": "straight (not premultiplied); colour bled outward under clear pixels"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "convention": "OpenGL (+Y green)"
+    },
+    "orh": {
+      "colorSpace": "linear",
+      "r": "ao",
+      "g": "roughness",
+      "b": "height (0.5 = flat)"
+    }
+  },
+  "files": {
+    "color": "rr_decals-color-{size}.webp",
+    "normal": "rr_decals-normal-{size}.webp",
+    "orh": "rr_decals-orh-{size}.webp"
+  },
+  "masters": "rr_decals-{map}-1024.png",
+  "rects": [
+    {
+      "name": "car_scratch_long",
+      "kind": "scratches",
+      "px": [
+        414,
+        650,
+        352,
+        144
+      ],
+      "uv": [
+        0.4043,
+        0.22461,
+        0.74805,
+        0.36523
+      ],
+      "metres": [
+        0.8,
+        0.33
+      ],
+      "tint": false,
+      "about": "a side swipe: long parallel scratches"
+    },
+    {
+      "name": "car_scratch_gouge",
+      "kind": "scratches",
+      "px": [
+        746,
+        478,
+        224,
+        160
+      ],
+      "uv": [
+        0.72852,
+        0.37695,
+        0.94727,
+        0.5332
+      ],
+      "metres": [
+        0.45,
+        0.32
+      ],
+      "tint": false,
+      "about": "a short hard gouge cluster"
+    },
+    {
+      "name": "dirt_dust",
+      "kind": "smear",
+      "px": [
+        222,
+        274,
+        320,
+        192
+      ],
+      "uv": [
+        0.2168,
+        0.54492,
+        0.5293,
+        0.73242
+      ],
+      "metres": [
+        1.2,
+        0.7
+      ],
+      "tint": false,
+      "about": "desert dust thrown up by the wheels, thick at the bottom"
+    },
+    {
+      "name": "dirt_mud",
+      "kind": "smear",
+      "px": [
+        554,
+        274,
+        288,
+        192
+      ],
+      "uv": [
+        0.54102,
+        0.54492,
+        0.82227,
+        0.73242
+      ],
+      "metres": [
+        1,
+        0.7
+      ],
+      "tint": false,
+      "about": "drying mud along a sill"
+    },
+    {
+      "name": "mud_splat_big",
+      "kind": "splat",
+      "px": [
+        222,
+        6,
+        256,
+        256
+      ],
+      "uv": [
+        0.2168,
+        0.74414,
+        0.4668,
+        0.99414
+      ],
+      "metres": [
+        0.55,
+        0.55
+      ],
+      "tint": false
+    },
+    {
+      "name": "mud_splat_small",
+      "kind": "splat",
+      "px": [
+        6,
+        606,
+        160,
+        160
+      ],
+      "uv": [
+        0.00586,
+        0.25195,
+        0.16211,
+        0.4082
+      ],
+      "metres": [
+        0.3,
+        0.3
+      ],
+      "tint": false
+    },
+    {
+      "name": "skid_strip",
+      "kind": "skid",
+      "px": [
+        6,
+        6,
+        96,
+        384
+      ],
+      "uv": [
+        0.00586,
+        0.61914,
+        0.09961,
+        0.99414
+      ],
+      "metres": [
+        0.3,
+        1.2
+      ],
+      "tint": false,
+      "repeat": "v",
+      "about": "one tyre, repeats along its length"
+    },
+    {
+      "name": "skid_end",
+      "kind": "skid",
+      "px": [
+        114,
+        6,
+        96,
+        384
+      ],
+      "uv": [
+        0.11133,
+        0.61914,
+        0.20508,
+        0.99414
+      ],
+      "metres": [
+        0.3,
+        1.2
+      ],
+      "tint": false,
+      "about": "the strip fading out; rotate 180 degrees for a start"
+    },
+    {
+      "name": "ground_crack_long",
+      "kind": "crack",
+      "px": [
+        414,
+        478,
+        320,
+        160
+      ],
+      "uv": [
+        0.4043,
+        0.37695,
+        0.7168,
+        0.5332
+      ],
+      "metres": [
+        2.4,
+        1.2
+      ],
+      "tint": false
+    },
+    {
+      "name": "ground_crack_star",
+      "kind": "crack",
+      "px": [
+        490,
+        6,
+        256,
+        256
+      ],
+      "uv": [
+        0.47852,
+        0.74414,
+        0.72852,
+        0.99414
+      ],
+      "metres": [
+        1.6,
+        1.6
+      ],
+      "tint": false
+    },
+    {
+      "name": "oil_stain",
+      "kind": "stain",
+      "px": [
+        758,
+        6,
+        256,
+        256
+      ],
+      "uv": [
+        0.74023,
+        0.74414,
+        0.99023,
+        0.99414
+      ],
+      "metres": [
+        1.3,
+        1.3
+      ],
+      "tint": false
+    },
+    {
+      "name": "dust_patch",
+      "kind": "stain",
+      "px": [
+        6,
+        402,
+        192,
+        192
+      ],
+      "uv": [
+        0.00586,
+        0.41992,
+        0.19336,
+        0.60742
+      ],
+      "metres": [
+        1.5,
+        1.5
+      ],
+      "tint": false
+    },
+    {
+      "name": "rrl_badge",
+      "kind": "logo",
+      "px": [
+        210,
+        478,
+        192,
+        192
+      ],
+      "uv": [
+        0.20508,
+        0.3457,
+        0.39258,
+        0.5332
+      ],
+      "metres": [
+        0.3,
+        0.3
+      ],
+      "tint": false,
+      "about": "the Royale Racing League badge (original art)"
+    },
+    {
+      "name": "chevron_trim",
+      "kind": "logo",
+      "px": [
+        6,
+        778,
+        320,
+        80
+      ],
+      "uv": [
+        0.00586,
+        0.16211,
+        0.31836,
+        0.24023
+      ],
+      "metres": [
+        0.8,
+        0.2
+      ],
+      "tint": false,
+      "about": "red and white chevron trim"
+    }
+  ],
+  "conventions": {
+    "px": "[x, y, w, h] at the largest size, top-left origin",
+    "uv": "[u0, v0, u1, v1] in Three.js UV space (flipY textures): (u0, v0) is the bottom-left corner",
+    "repeat": "'v': the decal tiles along its height; lay it with uv.v running past 1 inside its rect by using fract() or by stacking quads"
+  },
+  "usage": {
+    "threejs": "import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';\nconst atlas = { map: colorTex, normalMap: normalTex, roughnessMap: orhTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 };\nconst r = contract.rects.find((d) => d.name === 'car_scratch_long');   // r.uv = [u0, v0, u1, v1], r.metres = [w, h]\n// a decal quad or DecalGeometry: remap its 0..1 UVs into r.uv, size it r.metres"
+  },
+  "exported": {
+    "sizes": [
+      512
+    ],
+    "files": {
+      "color": "rr_decals-color-{size}.webp",
+      "normal": "rr_decals-normal-{size}.webp",
+      "orh": "rr_decals-orh-{size}.webp"
+    }
+  }
+}

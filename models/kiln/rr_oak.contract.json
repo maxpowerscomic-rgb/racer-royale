@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_oak",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 8.4735,
+    "height": 10.5873,
+    "depth": 8.4325
+  },
+  "bounds": {
+    "min": [
+      -4.289,
+      0,
+      -4.2722
+    ],
+    "max": [
+      4.1846,
+      10.5873,
+      4.1603
+    ]
+  },
+  "triangles": 1054,
+  "files": {
+    "model": "rr_oak.glb",
+    "source": "rr_oak.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "bark",
+      "finish": "standard",
+      "triangles": 234,
+      "min": [
+        -1.7455,
+        0,
+        -1.6439
+      ],
+      "max": [
+        1.6323,
+        6.434,
+        0.573
+      ]
+    },
+    {
+      "name": "crown",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 820,
+      "min": [
+        -4.289,
+        4.7545,
+        -4.2722
+      ],
+      "max": [
+        4.1846,
+        10.5873,
+        4.1603
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrOak = await kiln.load(new GLTFLoader(), './assets/rr_oak.glb');   // 8.4735 x 10.5873 x 8.4325 m, faces +Z, stands on y = 0\nscene.add(rrOak);\nkiln.part(rrOak, 'trunk');   // any part by name"
+  }
+}

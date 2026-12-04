@@ -1,0 +1,306 @@
+{
+  "kiln": 1,
+  "name": "rr_ev_bison",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 1.1025,
+    "height": 1.9268,
+    "depth": 2.9507
+  },
+  "bounds": {
+    "min": [
+      -0.551,
+      0,
+      -1.4324
+    ],
+    "max": [
+      0.5515,
+      1.9268,
+      1.5183
+    ]
+  },
+  "triangles": 2000,
+  "files": {
+    "model": "rr_ev_bison.glb",
+    "source": "rr_ev_bison.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "swatch": "leather_dark",
+      "finish": "standard",
+      "triangles": 1400,
+      "min": [
+        -0.551,
+        0.3752,
+        -1.4324
+      ],
+      "max": [
+        0.5515,
+        1.9268,
+        1.5183
+      ]
+    },
+    {
+      "name": "horns",
+      "swatch": "bone",
+      "finish": "standard",
+      "triangles": 96,
+      "min": [
+        -0.4701,
+        1.0179,
+        1.0064
+      ],
+      "max": [
+        0.4701,
+        1.376,
+        1.2012
+      ]
+    },
+    {
+      "name": "eyes",
+      "swatch": "black",
+      "finish": "standard",
+      "triangles": 64,
+      "min": [
+        -0.235,
+        0.855,
+        1.255
+      ],
+      "max": [
+        0.235,
+        0.945,
+        1.345
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "swatch": "leather_dark",
+      "finish": "standard",
+      "triangles": 110,
+      "min": [
+        0.1022,
+        0,
+        0.3758
+      ],
+      "max": [
+        0.4578,
+        0.9739,
+        0.7295
+      ],
+      "joint": {
+        "type": "hinge",
+        "pivot": [
+          0.28,
+          0.8,
+          0.55
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -40,
+          40
+        ],
+        "clip": "open:leg_fl"
+      }
+    },
+    {
+      "name": "leg_fr",
+      "swatch": "leather_dark",
+      "finish": "standard",
+      "triangles": 110,
+      "min": [
+        -0.4578,
+        0,
+        0.3758
+      ],
+      "max": [
+        -0.1022,
+        0.9739,
+        0.7295
+      ],
+      "joint": {
+        "type": "hinge",
+        "pivot": [
+          -0.28,
+          0.8,
+          0.55
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -40,
+          40
+        ],
+        "clip": "open:leg_fr"
+      }
+    },
+    {
+      "name": "leg_hl",
+      "swatch": "leather_dark",
+      "finish": "standard",
+      "triangles": 110,
+      "min": [
+        0.0324,
+        0,
+        -1.0081
+      ],
+      "max": [
+        0.4099,
+        1.0809,
+        -0.6329
+      ],
+      "joint": {
+        "type": "hinge",
+        "pivot": [
+          0.22,
+          0.9,
+          -0.82
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -40,
+          40
+        ],
+        "clip": "open:leg_hl"
+      }
+    },
+    {
+      "name": "leg_hr",
+      "swatch": "leather_dark",
+      "finish": "standard",
+      "triangles": 110,
+      "min": [
+        -0.4099,
+        0,
+        -1.0081
+      ],
+      "max": [
+        -0.0324,
+        1.0809,
+        -0.6329
+      ],
+      "joint": {
+        "type": "hinge",
+        "pivot": [
+          -0.22,
+          0.9,
+          -0.82
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          -40,
+          40
+        ],
+        "clip": "open:leg_hr"
+      }
+    }
+  ],
+  "groups": [],
+  "joints": [
+    {
+      "part": "leg_fl",
+      "type": "hinge",
+      "pivot": [
+        0.28,
+        0.8,
+        0.55
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ],
+      "clip": "open:leg_fl"
+    },
+    {
+      "part": "leg_fr",
+      "type": "hinge",
+      "pivot": [
+        -0.28,
+        0.8,
+        0.55
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ],
+      "clip": "open:leg_fr"
+    },
+    {
+      "part": "leg_hl",
+      "type": "hinge",
+      "pivot": [
+        0.22,
+        0.9,
+        -0.82
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ],
+      "clip": "open:leg_hl"
+    },
+    {
+      "part": "leg_hr",
+      "type": "hinge",
+      "pivot": [
+        -0.22,
+        0.9,
+        -0.82
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -40,
+        40
+      ],
+      "clip": "open:leg_hr"
+    }
+  ],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrEvBison = await kiln.load(new GLTFLoader(), './assets/rr_ev_bison.glb');   // 1.1025 x 1.9268 x 2.9507 m, faces +Z, stands on y = 0\nscene.add(rrEvBison);\nkiln.move(rrEvBison, 'leg_fl', 1);   // 0 = closed or rest, 1 = fully open\nkiln.part(rrEvBison, 'body');   // any part by name"
+  }
+}

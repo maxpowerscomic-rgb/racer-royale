@@ -1,0 +1,73 @@
+{
+  "kiln": 1,
+  "name": "rr_rock_slab",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 2.3007,
+    "height": 0.9929,
+    "depth": 1.9085
+  },
+  "bounds": {
+    "min": [
+      -1.1548,
+      0,
+      -0.978
+    ],
+    "max": [
+      1.1459,
+      0.9929,
+      0.9305
+    ]
+  },
+  "triangles": 576,
+  "files": {
+    "model": "rr_rock_slab.glb",
+    "source": "rr_rock_slab.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "slab",
+      "swatch": "copper",
+      "finish": "standard",
+      "triangles": 576,
+      "min": [
+        -1.1548,
+        0,
+        -0.978
+      ],
+      "max": [
+        1.1459,
+        0.9929,
+        0.9305
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "breakable": {
+    "material": "stone",
+    "asked": 9,
+    "pieces": 8,
+    "cracks": 19,
+    "triangles": 1432,
+    "runtime": "kiln-break.js",
+    "materials": [
+      "stone"
+    ],
+    "force": "0.2 a tap, 1 a thrown rock or a bullet, 5 a sledgehammer or a grenade, 50 a car, 500 a giant foot or a bomb"
+  },
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrRockSlab = await kiln.load(new GLTFLoader(), './assets/rr_rock_slab.glb');   // 2.3007 x 0.9929 x 1.9085 m, faces +Z, stands on y = 0\nscene.add(rrRockSlab);\nkiln.part(rrRockSlab, 'slab');   // any part by name\nimport { kilnBreak } from './kiln-break.js';   // once: kilnBreak.setup({ scene })  or  kilnBreak.setup({ scene, rapier: RAPIER, world });  every frame: kilnBreak.update(dt)\nkilnBreak.hit(rrRockSlab, { point, direction, force: 1 });   // breaks where it is hit; kilnBreak.shatter(rrRockSlab) breaks all of it, kilnBreak.repair(rrRockSlab) mends it"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "kiln": 1,
+  "name": "parachute",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "where the hand grips it"
+  },
+  "size": {
+    "width": 6.0332,
+    "height": 6.7876,
+    "depth": 6.0332
+  },
+  "bounds": {
+    "min": [
+      -3.0166,
+      -0.0088,
+      -3.0166
+    ],
+    "max": [
+      3.0166,
+      6.7787,
+      3.0166
+    ]
+  },
+  "triangles": 1522,
+  "files": {
+    "model": "parachute.glb",
+    "source": "parachute.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "canopy",
+      "swatch": "white",
+      "finish": "satin",
+      "triangles": 1152,
+      "min": [
+        -3.0166,
+        5.15,
+        -3.0166
+      ],
+      "max": [
+        3.0166,
+        6.7787,
+        3.0166
+      ]
+    },
+    {
+      "name": "lines",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 334,
+      "min": [
+        -2.8815,
+        0.8346,
+        -2.8815
+      ],
+      "max": [
+        2.8815,
+        5.2254,
+        2.8815
+      ]
+    },
+    {
+      "name": "risers",
+      "swatch": "black",
+      "finish": "standard",
+      "triangles": 36,
+      "min": [
+        -0.2739,
+        -0.0088,
+        -0.012
+      ],
+      "max": [
+        0.2739,
+        0.9288,
+        0.012
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst parachute = await kiln.load(new GLTFLoader(), './assets/parachute.glb');   // 6.0332 x 6.7876 x 6.0332 m, faces +Z, stands on y = 0\nscene.add(parachute);\nkiln.part(parachute, 'canopy');   // any part by name"
+  }
+}

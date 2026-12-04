@@ -1,0 +1,109 @@
+{
+  "kiln": 1,
+  "name": "rr_cash_balloon",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "where the hand grips it"
+  },
+  "size": {
+    "width": 4.48,
+    "height": 8.1555,
+    "depth": 4.4119
+  },
+  "bounds": {
+    "min": [
+      -2.24,
+      -2.5055,
+      -2.206
+    ],
+    "max": [
+      2.24,
+      5.65,
+      2.206
+    ]
+  },
+  "triangles": 468,
+  "files": {
+    "model": "rr_cash_balloon.glb",
+    "source": "rr_cash_balloon.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "envelope",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 252,
+      "min": [
+        -2.2,
+        0.25,
+        -2.1666
+      ],
+      "max": [
+        2.2,
+        5.65,
+        2.1666
+      ]
+    },
+    {
+      "name": "band",
+      "swatch": "gold",
+      "finish": "metal",
+      "triangles": 144,
+      "min": [
+        -2.24,
+        2.7,
+        -2.206
+      ],
+      "max": [
+        2.24,
+        3.45,
+        2.206
+      ]
+    },
+    {
+      "name": "knot",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 32,
+      "min": [
+        -0.22,
+        -0.04,
+        -0.22
+      ],
+      "max": [
+        0.22,
+        0.4,
+        0.22
+      ]
+    },
+    {
+      "name": "cord",
+      "swatch": "gold",
+      "finish": "standard",
+      "triangles": 40,
+      "min": [
+        -0.1206,
+        -2.5055,
+        -0.0877
+      ],
+      "max": [
+        0.1699,
+        0.1066,
+        0.0974
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrCashBalloon = await kiln.load(new GLTFLoader(), './assets/rr_cash_balloon.glb');   // 4.48 x 8.1555 x 4.4119 m, faces +Z, stands on y = 0\nscene.add(rrCashBalloon);\nkiln.part(rrCashBalloon, 'envelope');   // any part by name"
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "kiln": 1,
+  "name": "rrl_towplane",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 10.4,
+    "height": 2.855,
+    "depth": 7.59
+  },
+  "bounds": {
+    "min": [
+      -5.2,
+      0.075,
+      -4.3
+    ],
+    "max": [
+      5.2,
+      2.93,
+      3.29
+    ]
+  },
+  "triangles": 2196,
+  "files": {
+    "model": "rrl_towplane.glb",
+    "source": "rrl_towplane.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "fuselage",
+      "swatch": "cream",
+      "finish": "glossy",
+      "triangles": 1100,
+      "min": [
+        -0.7755,
+        0.5561,
+        -4.0973
+      ],
+      "max": [
+        0.7703,
+        2.1698,
+        2.7996
+      ]
+    },
+    {
+      "name": "cowl",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 128,
+      "min": [
+        -0.7,
+        0.63,
+        2.05
+      ],
+      "max": [
+        0.7,
+        2.03,
+        2.91
+      ]
+    },
+    {
+      "name": "spinner",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 48,
+      "min": [
+        -0.22,
+        1.11,
+        2.93
+      ],
+      "max": [
+        0.22,
+        1.55,
+        3.29
+      ]
+    },
+    {
+      "name": "cabin",
+      "swatch": "navy",
+      "finish": "glass",
+      "triangles": 128,
+      "min": [
+        -0.6072,
+        1.388,
+        -0.275
+      ],
+      "max": [
+        0.6072,
+        2.312,
+        1.375
+      ]
+    },
+    {
+      "name": "wing",
+      "swatch": "cream",
+      "finish": "glossy",
+      "triangles": 92,
+      "min": [
+        -5,
+        2.27,
+        -0.375
+      ],
+      "max": [
+        5,
+        2.47,
+        1.075
+      ]
+    },
+    {
+      "name": "wing_tips",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 184,
+      "min": [
+        -5.2,
+        2.25,
+        -0.4
+      ],
+      "max": [
+        5.2,
+        2.49,
+        1.1
+      ]
+    },
+    {
+      "name": "struts",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 80,
+      "min": [
+        -1.3277,
+        0.9559,
+        0.3567
+      ],
+      "max": [
+        1.3277,
+        2.03,
+        0.4433
+      ]
+    },
+    {
+      "name": "fin",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 28,
+      "min": [
+        -0.06,
+        1.73,
+        -4.3
+      ],
+      "max": [
+        0.06,
+        2.93,
+        -3.15
+      ]
+    },
+    {
+      "name": "tailplane",
+      "swatch": "cream",
+      "finish": "glossy",
+      "triangles": 92,
+      "min": [
+        -1.3,
+        1.67,
+        -4.1
+      ],
+      "max": [
+        1.3,
+        1.77,
+        -3.4
+      ]
+    },
+    {
+      "name": "gear",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 224,
+      "min": [
+        -0.915,
+        0.075,
+        0.58
+      ],
+      "max": [
+        0.915,
+        1.225,
+        1.42
+      ]
+    },
+    {
+      "name": "propeller",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 92,
+      "min": [
+        -0.08,
+        0.38,
+        3.035
+      ],
+      "max": [
+        0.08,
+        2.28,
+        3.085
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          0,
+          1.33,
+          3.06
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:propeller"
+      }
+    }
+  ],
+  "groups": [],
+  "joints": [
+    {
+      "part": "propeller",
+      "type": "spin",
+      "pivot": [
+        0,
+        1.33,
+        3.06
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:propeller"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "tow_hook",
+      "node": "anchor_tow_hook",
+      "at": [
+        0,
+        1.65,
+        -4.1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "propeller_hub",
+      "node": "anchor_propeller_hub",
+      "at": [
+        0,
+        1.33,
+        3.06
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "options": [],
+  "states": [
+    {
+      "state": "off",
+      "label": "off",
+      "spin": {
+        "propeller": 0
+      }
+    },
+    {
+      "state": "flying",
+      "label": "flying",
+      "spin": {
+        "propeller": 30
+      }
+    }
+  ],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrlTowplane = await kiln.load(new GLTFLoader(), './assets/rrl_towplane.glb');   // 10.4 x 2.855 x 7.59 m, faces +Z, stands on y = 0\nscene.add(rrlTowplane);\nkiln.move(rrlTowplane, 'propeller', 1);   // 0 = closed or rest, 1 = fully one turn\nkiln.anchor(rrlTowplane, 'tow_hook').add(heldThing);   // attach something at a named point\nkiln.state(rrlTowplane, 'off');   // states: off, flying\nkiln.part(rrlTowplane, 'fuselage');   // any part by name"
+  }
+}

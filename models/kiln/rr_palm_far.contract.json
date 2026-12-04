@@ -1,0 +1,141 @@
+{
+  "kiln": 1,
+  "name": "rr_palm_far",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 7.623,
+    "height": 8.9215,
+    "depth": 8.0153
+  },
+  "bounds": {
+    "min": [
+      -2.5091,
+      -0.0086,
+      -3.8576
+    ],
+    "max": [
+      5.1139,
+      8.913,
+      4.1576
+    ]
+  },
+  "triangles": 210,
+  "files": {
+    "model": "rr_palm_far.glb",
+    "source": "rr_palm_far.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "wood",
+      "finish": "standard",
+      "triangles": 50,
+      "min": [
+        -0.2588,
+        -0.0086,
+        -0.3043
+      ],
+      "max": [
+        1.0966,
+        8.4319,
+        0.34
+      ]
+    },
+    {
+      "name": "frond_0",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 32,
+      "min": [
+        1.0981,
+        7.2929,
+        -0.6722
+      ],
+      "max": [
+        5.1139,
+        8.913,
+        0.9722
+      ]
+    },
+    {
+      "name": "frond_1",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 32,
+      "min": [
+        0.5961,
+        7.2929,
+        0.3384
+      ],
+      "max": [
+        2.4347,
+        8.913,
+        4.1576
+      ]
+    },
+    {
+      "name": "frond_2",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 32,
+      "min": [
+        -2.5091,
+        7.2929,
+        0.2665
+      ],
+      "max": [
+        0.7397,
+        8.913,
+        2.6269
+      ]
+    },
+    {
+      "name": "frond_3",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 32,
+      "min": [
+        -2.5091,
+        7.2929,
+        -2.3269
+      ],
+      "max": [
+        0.7397,
+        8.913,
+        0.0335
+      ]
+    },
+    {
+      "name": "frond_4",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 32,
+      "min": [
+        0.5961,
+        7.2929,
+        -3.8576
+      ],
+      "max": [
+        2.4347,
+        8.913,
+        -0.0384
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrPalmFar = await kiln.load(new GLTFLoader(), './assets/rr_palm_far.glb');   // 7.623 x 8.9215 x 8.0153 m, faces +Z, stands on y = 0\nscene.add(rrPalmFar);\nkiln.part(rrPalmFar, 'trunk');   // any part by name"
+  }
+}

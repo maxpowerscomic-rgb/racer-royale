@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_jtree_far",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 8.0352,
+    "height": 10.5703,
+    "depth": 8.2404
+  },
+  "bounds": {
+    "min": [
+      -4.0211,
+      0,
+      -4.1632
+    ],
+    "max": [
+      4.0142,
+      10.5703,
+      4.0772
+    ]
+  },
+  "triangles": 126,
+  "files": {
+    "model": "rr_jtree_far.glb",
+    "source": "rr_jtree_far.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "bark",
+      "finish": "standard",
+      "triangles": 16,
+      "min": [
+        -0.3883,
+        0,
+        -0.4565
+      ],
+      "max": [
+        0.48,
+        5.6,
+        0.4565
+      ]
+    },
+    {
+      "name": "crown",
+      "swatch": "forest",
+      "finish": "standard",
+      "triangles": 110,
+      "min": [
+        -4.0211,
+        4.9995,
+        -4.1632
+      ],
+      "max": [
+        4.0142,
+        10.5703,
+        4.0772
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrJtreeFar = await kiln.load(new GLTFLoader(), './assets/rr_jtree_far.glb');   // 8.0352 x 10.5703 x 8.2404 m, faces +Z, stands on y = 0\nscene.add(rrJtreeFar);\nkiln.part(rrJtreeFar, 'trunk');   // any part by name"
+  }
+}

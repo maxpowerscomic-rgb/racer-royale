@@ -1,0 +1,302 @@
+{
+  "kiln": 1,
+  "name": "rr_ev_sandworm",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 30.8544,
+    "height": 7.333,
+    "depth": 10.43
+  },
+  "bounds": {
+    "min": [
+      -15.9,
+      0,
+      -4.93
+    ],
+    "max": [
+      14.9544,
+      7.333,
+      5.5
+    ]
+  },
+  "triangles": 4850,
+  "files": {
+    "model": "rr_ev_sandworm.glb",
+    "source": "rr_ev_sandworm.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "head",
+      "swatch": "wood_red",
+      "finish": "glossy",
+      "triangles": 950,
+      "min": [
+        -15.3476,
+        0.3257,
+        -2.192
+      ],
+      "max": [
+        -8.6524,
+        6.1314,
+        4.5452
+      ]
+    },
+    {
+      "name": "head_plate",
+      "swatch": "copper",
+      "finish": "glossy",
+      "triangles": 716,
+      "min": [
+        -15.9,
+        2.1717,
+        -1.35
+      ],
+      "max": [
+        -8.1,
+        6.9266,
+        5.5
+      ]
+    },
+    {
+      "name": "head_crest",
+      "swatch": "wood_red",
+      "finish": "glossy",
+      "triangles": 96,
+      "min": [
+        -12.434,
+        5.745,
+        -2.41
+      ],
+      "max": [
+        -11.566,
+        7.333,
+        3.56
+      ]
+    },
+    {
+      "name": "head_collar",
+      "swatch": "copper",
+      "finish": "glossy",
+      "triangles": 256,
+      "min": [
+        -15.5359,
+        0.9581,
+        -2
+      ],
+      "max": [
+        -8.4641,
+        6.56,
+        -0.1
+      ]
+    },
+    {
+      "name": "head_jaw",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 232,
+      "min": [
+        -14.95,
+        0.05,
+        -2.2
+      ],
+      "max": [
+        -9.05,
+        3.45,
+        4.85
+      ]
+    },
+    {
+      "name": "head_mouth",
+      "swatch": "leather_dark",
+      "finish": "standard",
+      "triangles": 332,
+      "min": [
+        -14.7,
+        2.15,
+        2.5456
+      ],
+      "max": [
+        -9.3,
+        3.35,
+        4.3
+      ]
+    },
+    {
+      "name": "head_teeth",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 384,
+      "min": [
+        -14.9642,
+        1.8066,
+        3.4421
+      ],
+      "max": [
+        -9.0358,
+        2.8828,
+        4.4337
+      ]
+    },
+    {
+      "name": "head_eyes",
+      "swatch": "glow_gold",
+      "finish": "glow",
+      "triangles": 312,
+      "min": [
+        -15.5342,
+        3.6817,
+        -0.6482
+      ],
+      "max": [
+        -8.4658,
+        4.8264,
+        0.533
+      ]
+    },
+    {
+      "name": "segment",
+      "swatch": "copper",
+      "finish": "glossy",
+      "triangles": 256,
+      "min": [
+        -3.1188,
+        1.199,
+        -1.8
+      ],
+      "max": [
+        3.1188,
+        6.14,
+        1.8
+      ]
+    },
+    {
+      "name": "segment_belly",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 168,
+      "min": [
+        -2.78,
+        0,
+        -1.8
+      ],
+      "max": [
+        2.78,
+        5.78,
+        1.8
+      ]
+    },
+    {
+      "name": "segment_knobs",
+      "swatch": "wood_red",
+      "finish": "glossy",
+      "triangles": 48,
+      "min": [
+        -0.792,
+        5.338,
+        -1.514
+      ],
+      "max": [
+        0.792,
+        6.562,
+        1.27
+      ]
+    },
+    {
+      "name": "tail",
+      "swatch": "copper",
+      "finish": "glossy",
+      "triangles": 580,
+      "min": [
+        9.0456,
+        1.2793,
+        -2.95
+      ],
+      "max": [
+        14.9544,
+        6,
+        1.8
+      ]
+    },
+    {
+      "name": "tail_belly",
+      "swatch": "cream",
+      "finish": "standard",
+      "triangles": 168,
+      "min": [
+        9.45,
+        0.45,
+        -3.3
+      ],
+      "max": [
+        14.55,
+        5.55,
+        1.8
+      ]
+    },
+    {
+      "name": "tail_knobs",
+      "swatch": "wood_red",
+      "finish": "glossy",
+      "triangles": 120,
+      "min": [
+        11.45,
+        5.086,
+        -1.906
+      ],
+      "max": [
+        12.55,
+        6.345,
+        1.695
+      ]
+    },
+    {
+      "name": "tail_fin",
+      "swatch": "copper",
+      "finish": "glossy",
+      "triangles": 232,
+      "min": [
+        9.87,
+        2.265,
+        -4.93
+      ],
+      "max": [
+        14.13,
+        3.765,
+        -1.6
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [
+    {
+      "key": "armour",
+      "label": "Armour colour",
+      "on": [
+        "head_plate",
+        "head_collar",
+        "segment",
+        "tail"
+      ],
+      "choices": [
+        "terracotta",
+        "sunset",
+        "ember"
+      ],
+      "value": "terracotta"
+    }
+  ],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrEvSandworm = await kiln.load(new GLTFLoader(), './assets/rr_ev_sandworm.glb');   // 30.8544 x 7.333 x 10.43 m, faces +Z, stands on y = 0\nscene.add(rrEvSandworm);\nkiln.part(rrEvSandworm, 'head');   // any part by name"
+  }
+}

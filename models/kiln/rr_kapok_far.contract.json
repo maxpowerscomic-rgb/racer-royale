@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_kapok_far",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 13.6291,
+    "height": 19.1267,
+    "depth": 13.4898
+  },
+  "bounds": {
+    "min": [
+      -6.6962,
+      0,
+      -6.8368
+    ],
+    "max": [
+      6.9329,
+      19.1267,
+      6.653
+    ]
+  },
+  "triangles": 130,
+  "files": {
+    "model": "rr_kapok_far.glb",
+    "source": "rr_kapok_far.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "stone_light",
+      "finish": "standard",
+      "triangles": 20,
+      "min": [
+        -1.25,
+        0,
+        -1.0825
+      ],
+      "max": [
+        1.25,
+        15.5,
+        1.0825
+      ]
+    },
+    {
+      "name": "crown",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 110,
+      "min": [
+        -6.6962,
+        15.1111,
+        -6.8368
+      ],
+      "max": [
+        6.9329,
+        19.1267,
+        6.653
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrKapokFar = await kiln.load(new GLTFLoader(), './assets/rr_kapok_far.glb');   // 13.6291 x 19.1267 x 13.4898 m, faces +Z, stands on y = 0\nscene.add(rrKapokFar);\nkiln.part(rrKapokFar, 'trunk');   // any part by name"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "kiln": 1,
+  "name": "rr_bush",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 2.0143,
+    "height": 1.2577,
+    "depth": 1.9454
+  },
+  "bounds": {
+    "min": [
+      -0.9967,
+      0,
+      -0.9844
+    ],
+    "max": [
+      1.0176,
+      1.2577,
+      0.961
+    ]
+  },
+  "triangles": 390,
+  "files": {
+    "model": "rr_bush.glb",
+    "source": "rr_bush.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "bush",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 390,
+      "min": [
+        -0.9967,
+        0,
+        -0.9844
+      ],
+      "max": [
+        1.0176,
+        1.2577,
+        0.961
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrBush = await kiln.load(new GLTFLoader(), './assets/rr_bush.glb');   // 2.0143 x 1.2577 x 1.9454 m, faces +Z, stands on y = 0\nscene.add(rrBush);\nkiln.part(rrBush, 'bush');   // any part by name"
+  }
+}

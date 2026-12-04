@@ -1,0 +1,150 @@
+{
+  "kiln": 1,
+  "type": "surface",
+  "name": "rr_forest_floor",
+  "about": "Leaf litter, moss and twigs",
+  "source": "surfaces/rr_forest_floor.surface.kiln.js",
+  "tile": {
+    "metres": 4,
+    "note": "one copy of the texture covers this many metres on a side"
+  },
+  "sizes": [
+    1024,
+    512
+  ],
+  "seed": 89,
+  "palette": {
+    "soil": "#6a4636",
+    "soilLight": "#86604a",
+    "shadow": "#4c3442",
+    "leafRed": "#c4533e",
+    "leafOrange": "#dd7f3c",
+    "leafGold": "#e9b04e",
+    "leafDry": "#b98c5e",
+    "leafBrown": "#9a6243",
+    "moss": "#7d9a46",
+    "mossLight": "#a3bd58",
+    "twig": "#a07a58"
+  },
+  "maps": {
+    "color": {
+      "colorSpace": "srgb",
+      "note": "base colour, light and shade painted in (coloured cavities, lit crests)"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "convention": "OpenGL (+Y green), tangent space, v up the image: Three.js normalMap as is",
+      "bump": 1.3
+    },
+    "roughness": {
+      "colorSpace": "linear"
+    },
+    "height": {
+      "colorSpace": "linear",
+      "note": "0..1 between the variant's height range in metres (variants[].height)"
+    },
+    "ao": {
+      "colorSpace": "linear",
+      "note": "ambient occlusion from the height"
+    },
+    "orh": {
+      "colorSpace": "linear",
+      "r": "ao",
+      "g": "roughness",
+      "b": "height",
+      "note": "one image for games: aoMap reads R, roughnessMap reads G. Not a metalness map."
+    }
+  },
+  "files": {
+    "color": "rr_forest_floor-v{variant}-color-{size}.webp",
+    "normal": "rr_forest_floor-v{variant}-normal-{size}.webp",
+    "roughness": "rr_forest_floor-v{variant}-roughness-{size}.webp",
+    "height": "rr_forest_floor-v{variant}-height-{size}.webp",
+    "ao": "rr_forest_floor-v{variant}-ao-{size}.webp",
+    "orh": "rr_forest_floor-v{variant}-orh-{size}.webp"
+  },
+  "masters": "rr_forest_floor-v{variant}-{map}-1024.png",
+  "variants": [
+    {
+      "n": 1,
+      "seed": 89000,
+      "mean": {
+        "color": "#ac7246",
+        "roughness": 0.775,
+        "ao": 0.964
+      },
+      "height": [
+        0,
+        0.013
+      ]
+    },
+    {
+      "n": 2,
+      "seed": 89001,
+      "mean": {
+        "color": "#ac7246",
+        "roughness": 0.778,
+        "ao": 0.964
+      },
+      "height": [
+        0,
+        0.0128
+      ]
+    },
+    {
+      "n": 3,
+      "seed": 89002,
+      "mean": {
+        "color": "#ac7146",
+        "roughness": 0.776,
+        "ao": 0.963
+      },
+      "height": [
+        0,
+        0.0128
+      ]
+    }
+  ],
+  "mean": {
+    "color": "#ac7246",
+    "roughness": 0.775,
+    "ao": 0.964
+  },
+  "tiling": {
+    "seamless": true,
+    "rotate": true,
+    "fade": [
+      32,
+      112
+    ],
+    "runtime": "kiln-surface.js",
+    "note": "rotate is off for surfaces with a direction (ripples, strata, tyre wear)"
+  },
+  "review": {
+    "score": 89,
+    "seams": 0.93,
+    "repeat": 2.54,
+    "repeatGrazing": 4.03,
+    "structure": 0.023,
+    "contrast": 43,
+    "normal": 0.105
+  },
+  "usage": {
+    "threejs": "import { loadKilnSurface, applyKilnSurface } from './kiln-surface.js';\nconst rrForestFloor = await loadKilnSurface('./rr_forest_floor.contract.json');   // smallest exported size, variant 1\nconst ground = new THREE.MeshStandardMaterial();\napplyKilnSurface(ground, rrForestFloor, { mapping: 'world', fade: [32, 112] });   // world X/Z, 4 m per tile, stochastic, fades to the mean far away\n// keep your own colours and borrow the detail:  applyKilnSurface(mat, rrForestFloor, { mode: 'detail' })\n// plain Three.js: map = color (sRGB), normalMap = normal, roughnessMap = aoMap = orh, texture.repeat = metres / 4"
+  },
+  "exported": {
+    "sizes": [
+      512
+    ],
+    "maps": [
+      "color",
+      "normal",
+      "orh"
+    ],
+    "files": {
+      "color": "rr_forest_floor-v{variant}-color-{size}.webp",
+      "normal": "rr_forest_floor-v{variant}-normal-{size}.webp",
+      "orh": "rr_forest_floor-v{variant}-orh-{size}.webp"
+    }
+  }
+}

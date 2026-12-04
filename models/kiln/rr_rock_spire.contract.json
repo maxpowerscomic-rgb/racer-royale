@@ -1,0 +1,73 @@
+{
+  "kiln": 1,
+  "name": "rr_rock_spire",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 1.5099,
+    "height": 2.1023,
+    "depth": 1.2935
+  },
+  "bounds": {
+    "min": [
+      -0.7206,
+      0,
+      -0.591
+    ],
+    "max": [
+      0.7893,
+      2.1023,
+      0.7025
+    ]
+  },
+  "triangles": 648,
+  "files": {
+    "model": "rr_rock_spire.glb",
+    "source": "rr_rock_spire.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "spire",
+      "swatch": "copper",
+      "finish": "standard",
+      "triangles": 648,
+      "min": [
+        -0.7206,
+        0,
+        -0.591
+      ],
+      "max": [
+        0.7893,
+        2.1023,
+        0.7025
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "breakable": {
+    "material": "stone",
+    "asked": 9,
+    "pieces": 8,
+    "cracks": 18,
+    "triangles": 1692,
+    "runtime": "kiln-break.js",
+    "materials": [
+      "stone"
+    ],
+    "force": "0.2 a tap, 1 a thrown rock or a bullet, 5 a sledgehammer or a grenade, 50 a car, 500 a giant foot or a bomb"
+  },
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrRockSpire = await kiln.load(new GLTFLoader(), './assets/rr_rock_spire.glb');   // 1.5099 x 2.1023 x 1.2935 m, faces +Z, stands on y = 0\nscene.add(rrRockSpire);\nkiln.part(rrRockSpire, 'spire');   // any part by name\nimport { kilnBreak } from './kiln-break.js';   // once: kilnBreak.setup({ scene })  or  kilnBreak.setup({ scene, rapier: RAPIER, world });  every frame: kilnBreak.update(dt)\nkilnBreak.hit(rrRockSpire, { point, direction, force: 1 });   // breaks where it is hit; kilnBreak.shatter(rrRockSpire) breaks all of it, kilnBreak.repair(rrRockSpire) mends it"
+  }
+}

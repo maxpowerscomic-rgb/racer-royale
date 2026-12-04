@@ -1,0 +1,978 @@
+{
+  "kiln": 1,
+  "name": "wedge",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 2.1349,
+    "height": 1.355,
+    "depth": 4.5974
+  },
+  "bounds": {
+    "min": [
+      -1.0657,
+      0,
+      -2.3102
+    ],
+    "max": [
+      1.0691,
+      1.355,
+      2.2872
+    ]
+  },
+  "triangles": 9580,
+  "files": {
+    "model": "wedge.glb",
+    "source": "wedge.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "body_shell",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 1846,
+      "min": [
+        -1.0496,
+        0.2071,
+        -2.3094
+      ],
+      "max": [
+        1.0506,
+        1.1243,
+        2.2872
+      ]
+    },
+    {
+      "name": "hood",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 202,
+      "min": [
+        -0.48,
+        0.5,
+        0.95
+      ],
+      "max": [
+        0.48,
+        0.9292,
+        2.05
+      ]
+    },
+    {
+      "name": "fenders_front",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 1116,
+      "min": [
+        -1.0269,
+        0.2,
+        0.78
+      ],
+      "max": [
+        1.0258,
+        1.139,
+        2.2671
+      ]
+    },
+    {
+      "name": "haunches",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 1154,
+      "min": [
+        -1.0657,
+        0.2454,
+        -2.3102
+      ],
+      "max": [
+        1.0691,
+        1.2579,
+        -0.99
+      ]
+    },
+    {
+      "name": "front_bumper",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 100,
+      "min": [
+        -0.5353,
+        0.205,
+        2.0555
+      ],
+      "max": [
+        0.5353,
+        0.285,
+        2.27
+      ]
+    },
+    {
+      "name": "rear_bumper",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 156,
+      "min": [
+        -0.5541,
+        0.2,
+        -2.24
+      ],
+      "max": [
+        0.5541,
+        0.32,
+        -1.96
+      ]
+    },
+    {
+      "name": "nose_slot",
+      "swatch": "black",
+      "finish": "satin",
+      "triangles": 12,
+      "min": [
+        -0.8,
+        0.29,
+        2.02
+      ],
+      "max": [
+        0.8,
+        0.47,
+        2.1
+      ]
+    },
+    {
+      "name": "light_bar",
+      "swatch": "glow_cyan",
+      "finish": "glow",
+      "triangles": 92,
+      "min": [
+        -0.67,
+        0.333,
+        2.06
+      ],
+      "max": [
+        0.67,
+        0.428,
+        2.16
+      ]
+    },
+    {
+      "name": "tail_slot",
+      "swatch": "black",
+      "finish": "satin",
+      "triangles": 12,
+      "min": [
+        -0.77,
+        0.565,
+        -2.15
+      ],
+      "max": [
+        0.77,
+        0.715,
+        -2.09
+      ]
+    },
+    {
+      "name": "taillights",
+      "swatch": "crimson",
+      "finish": "glow",
+      "triangles": 88,
+      "min": [
+        -0.7,
+        0.593,
+        -2.21
+      ],
+      "max": [
+        0.7,
+        0.688,
+        -2.13
+      ]
+    },
+    {
+      "name": "side_scoops",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 88,
+      "min": [
+        -0.93,
+        0.51,
+        -0.72
+      ],
+      "max": [
+        0.93,
+        0.73,
+        -0.16
+      ]
+    },
+    {
+      "name": "canopy",
+      "swatch": "white",
+      "finish": "glass",
+      "triangles": 416,
+      "min": [
+        -0.5998,
+        0.841,
+        -0.8197
+      ],
+      "max": [
+        0.5998,
+        1.28,
+        0.9797
+      ]
+    },
+    {
+      "name": "canopy_frame",
+      "swatch": "steel",
+      "finish": "polished",
+      "triangles": 192,
+      "min": [
+        -0.64,
+        0.505,
+        -0.86
+      ],
+      "max": [
+        0.64,
+        0.905,
+        1.02
+      ]
+    },
+    {
+      "name": "seat",
+      "swatch": "grey",
+      "finish": "satin",
+      "triangles": 316,
+      "min": [
+        -0.29,
+        0.34,
+        -0.7418
+      ],
+      "max": [
+        0.29,
+        1.1565,
+        0.03
+      ]
+    },
+    {
+      "name": "steering_wheel",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 160,
+      "min": [
+        -0.176,
+        0.6045,
+        0.0809
+      ],
+      "max": [
+        0.176,
+        0.9272,
+        0.4875
+      ]
+    },
+    {
+      "name": "dash",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 92,
+      "min": [
+        -0.45,
+        0.62,
+        0.53
+      ],
+      "max": [
+        0.45,
+        0.78,
+        0.79
+      ]
+    },
+    {
+      "name": "floor",
+      "swatch": "iron_dark",
+      "finish": "standard",
+      "triangles": 12,
+      "min": [
+        -0.75,
+        0.212,
+        -1.9
+      ],
+      "max": [
+        0.75,
+        0.272,
+        1.8
+      ]
+    },
+    {
+      "name": "turbine",
+      "swatch": "steel",
+      "finish": "metal",
+      "triangles": 994,
+      "min": [
+        -0.285,
+        0.785,
+        -2.05
+      ],
+      "max": [
+        0.285,
+        1.355,
+        -0.9029
+      ]
+    },
+    {
+      "name": "turbine_band",
+      "swatch": "red",
+      "finish": "glossy",
+      "triangles": 160,
+      "min": [
+        -0.264,
+        0.806,
+        -1.59
+      ],
+      "max": [
+        0.264,
+        1.334,
+        -1.37
+      ]
+    },
+    {
+      "name": "turbine_mount",
+      "swatch": "iron_dark",
+      "finish": "satin",
+      "triangles": 24,
+      "min": [
+        -0.2,
+        0.78,
+        -1.81
+      ],
+      "max": [
+        0.2,
+        0.97,
+        -1.14
+      ]
+    },
+    {
+      "name": "turbine_core",
+      "swatch": "orange",
+      "finish": "glow",
+      "triangles": 76,
+      "min": [
+        -0.12,
+        0.95,
+        -1.91
+      ],
+      "max": [
+        0.12,
+        1.19,
+        -1.88
+      ]
+    },
+    {
+      "name": "wheel_front_left",
+      "swatch": "black",
+      "finish": "matte",
+      "triangles": 288,
+      "min": [
+        0.67,
+        0,
+        1.05
+      ],
+      "max": [
+        1.03,
+        0.9,
+        1.95
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          0.85,
+          0.45,
+          1.5
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:wheel_front_left"
+      }
+    },
+    {
+      "name": "wheel_front_left_disc",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 280,
+      "min": [
+        0.762,
+        0.14,
+        1.19
+      ],
+      "max": [
+        1.052,
+        0.76,
+        1.81
+      ],
+      "rides": "wheel_front_left"
+    },
+    {
+      "name": "wheel_front_right",
+      "swatch": "black",
+      "finish": "matte",
+      "triangles": 288,
+      "min": [
+        -1.03,
+        0,
+        1.05
+      ],
+      "max": [
+        -0.67,
+        0.9,
+        1.95
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          -0.85,
+          0.45,
+          1.5
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:wheel_front_right"
+      }
+    },
+    {
+      "name": "wheel_front_right_disc",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 280,
+      "min": [
+        -1.052,
+        0.14,
+        1.19
+      ],
+      "max": [
+        -0.762,
+        0.76,
+        1.81
+      ],
+      "rides": "wheel_front_right"
+    },
+    {
+      "name": "wheel_rear_left",
+      "swatch": "black",
+      "finish": "matte",
+      "triangles": 288,
+      "min": [
+        0.65,
+        0,
+        -2
+      ],
+      "max": [
+        1.01,
+        0.9,
+        -1.1
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          0.83,
+          0.45,
+          -1.55
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:wheel_rear_left"
+      }
+    },
+    {
+      "name": "wheel_rear_left_disc",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 280,
+      "min": [
+        0.742,
+        0.14,
+        -1.86
+      ],
+      "max": [
+        1.032,
+        0.76,
+        -1.24
+      ],
+      "rides": "wheel_rear_left"
+    },
+    {
+      "name": "wheel_rear_right",
+      "swatch": "black",
+      "finish": "matte",
+      "triangles": 288,
+      "min": [
+        -1.01,
+        0,
+        -2
+      ],
+      "max": [
+        -0.65,
+        0.9,
+        -1.1
+      ],
+      "joint": {
+        "type": "spin",
+        "pivot": [
+          -0.83,
+          0.45,
+          -1.55
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "range": [
+          0,
+          80
+        ],
+        "clip": "spin:wheel_rear_right"
+      }
+    },
+    {
+      "name": "wheel_rear_right_disc",
+      "swatch": "white",
+      "finish": "glossy",
+      "triangles": 280,
+      "min": [
+        -1.032,
+        0.14,
+        -1.86
+      ],
+      "max": [
+        -0.742,
+        0.76,
+        -1.24
+      ],
+      "rides": "wheel_rear_right"
+    }
+  ],
+  "groups": [
+    {
+      "root": "wheel_front_left",
+      "parts": [
+        "wheel_front_left",
+        "wheel_front_left_disc"
+      ]
+    },
+    {
+      "root": "wheel_front_right",
+      "parts": [
+        "wheel_front_right",
+        "wheel_front_right_disc"
+      ]
+    },
+    {
+      "root": "wheel_rear_left",
+      "parts": [
+        "wheel_rear_left",
+        "wheel_rear_left_disc"
+      ]
+    },
+    {
+      "root": "wheel_rear_right",
+      "parts": [
+        "wheel_rear_right",
+        "wheel_rear_right_disc"
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "part": "wheel_front_left",
+      "type": "spin",
+      "pivot": [
+        0.85,
+        0.45,
+        1.5
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:wheel_front_left"
+    },
+    {
+      "part": "wheel_front_right",
+      "type": "spin",
+      "pivot": [
+        -0.85,
+        0.45,
+        1.5
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:wheel_front_right"
+    },
+    {
+      "part": "wheel_rear_left",
+      "type": "spin",
+      "pivot": [
+        0.83,
+        0.45,
+        -1.55
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:wheel_rear_left"
+    },
+    {
+      "part": "wheel_rear_right",
+      "type": "spin",
+      "pivot": [
+        -0.83,
+        0.45,
+        -1.55
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        80
+      ],
+      "clip": "spin:wheel_rear_right"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "driver_seat",
+      "node": "anchor_driver_seat",
+      "at": [
+        0,
+        0.41,
+        -0.22
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "gadget_front",
+      "node": "anchor_gadget_front",
+      "at": [
+        0,
+        0.62,
+        1.72
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "gadget_top",
+      "node": "anchor_gadget_top",
+      "at": [
+        0,
+        1.3,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "gadget_rear",
+      "node": "anchor_gadget_rear",
+      "at": [
+        0,
+        0.72,
+        -2.22
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "name": "exhaust",
+      "node": "anchor_exhaust",
+      "at": [
+        0,
+        1.07,
+        -2.07
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "name": "headlight_left",
+      "node": "anchor_headlight_left",
+      "at": [
+        0.6,
+        0.38,
+        2.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "headlight_right",
+      "node": "anchor_headlight_right",
+      "at": [
+        -0.6,
+        0.38,
+        2.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "paint",
+      "label": "Paint",
+      "on": [
+        "body_shell",
+        "hood",
+        "wheel_front_left_disc",
+        "wheel_front_right_disc",
+        "wheel_rear_left_disc",
+        "wheel_rear_right_disc"
+      ],
+      "choices": [
+        "white",
+        "red",
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "orange",
+        "teal"
+      ],
+      "value": "white"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "on": [
+        "fenders_front",
+        "haunches",
+        "turbine_band",
+        "wheel_front_left_disc",
+        "wheel_front_right_disc",
+        "wheel_rear_left_disc",
+        "wheel_rear_right_disc"
+      ],
+      "choices": [
+        "red",
+        "white",
+        "black",
+        "navy",
+        "gold",
+        "teal",
+        "yellow"
+      ],
+      "value": "red"
+    },
+    {
+      "key": "roof",
+      "label": "Roof",
+      "on": [
+        "canopy",
+        "canopy_frame"
+      ],
+      "choices": [
+        "dome",
+        "open",
+        "hardtop"
+      ],
+      "value": "dome"
+    },
+    {
+      "key": "nose",
+      "label": "Nose",
+      "on": [
+        "body_shell",
+        "nose_blade"
+      ],
+      "choices": [
+        "round",
+        "blade",
+        "snub"
+      ],
+      "value": "round"
+    },
+    {
+      "key": "tail",
+      "label": "Tail",
+      "on": [
+        "body_shell",
+        "tail_fins"
+      ],
+      "choices": [
+        "round",
+        "fins",
+        "kamm"
+      ],
+      "value": "round"
+    },
+    {
+      "key": "pods",
+      "label": "Side pods",
+      "on": [
+        "side_scoops",
+        "side_pods"
+      ],
+      "choices": [
+        "scoops",
+        "pods"
+      ],
+      "value": "scoops"
+    },
+    {
+      "key": "turbine",
+      "label": "Turbine",
+      "on": [
+        "turbine",
+        "turbine_band",
+        "turbine_mount",
+        "turbine_core"
+      ],
+      "choices": [
+        "centre_high",
+        "centre_low",
+        "twin",
+        "offset_left",
+        "offset_right",
+        "roof",
+        "under_tail",
+        "behind_cockpit"
+      ],
+      "value": "centre_high"
+    },
+    {
+      "key": "turbine_size",
+      "label": "Turbine size",
+      "on": [
+        "turbine",
+        "turbine_band",
+        "turbine_mount",
+        "turbine_core"
+      ],
+      "choices": [
+        "medium",
+        "small",
+        "large"
+      ],
+      "value": "medium"
+    }
+  ],
+  "states": [
+    {
+      "state": "off",
+      "label": "off",
+      "glow": {
+        "light_bar": 0,
+        "taillights": 0.25,
+        "turbine_core": 0
+      }
+    },
+    {
+      "state": "on",
+      "label": "on",
+      "glow": {
+        "light_bar": 1.6,
+        "taillights": 0.8,
+        "turbine_core": 0.4
+      }
+    },
+    {
+      "state": "driving",
+      "label": "driving",
+      "spin": {
+        "wheel_front_left": 2.4,
+        "wheel_front_right": 2.4,
+        "wheel_rear_left": 2.4,
+        "wheel_rear_right": 2.4
+      },
+      "glow": {
+        "light_bar": 1.6,
+        "taillights": 0.8,
+        "turbine_core": 1.4
+      }
+    },
+    {
+      "state": "braking",
+      "label": "braking",
+      "spin": {
+        "wheel_front_left": 0.5,
+        "wheel_front_right": 0.5,
+        "wheel_rear_left": 0.5,
+        "wheel_rear_right": 0.5
+      },
+      "glow": {
+        "light_bar": 1.6,
+        "taillights": 3,
+        "turbine_core": 0.6
+      }
+    }
+  ],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst wedge = await kiln.load(new GLTFLoader(), './assets/wedge.glb');   // 2.1349 x 1.355 x 4.5974 m, faces +Z, stands on y = 0\nscene.add(wedge);\nkiln.move(wedge, 'wheel_front_left', 1);   // 0 = closed or rest, 1 = fully one turn\nkiln.anchor(wedge, 'driver_seat').add(heldThing);   // attach something at a named point\nkiln.state(wedge, 'off');   // states: off, on, driving, braking\nkiln.part(wedge, 'body_shell');   // any part by name"
+  }
+}

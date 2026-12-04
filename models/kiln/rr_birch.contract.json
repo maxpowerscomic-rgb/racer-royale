@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_birch",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 4.8712,
+    "height": 10.0977,
+    "depth": 3.7828
+  },
+  "bounds": {
+    "min": [
+      -2.4271,
+      0,
+      -1.6889
+    ],
+    "max": [
+      2.4441,
+      10.0977,
+      2.0939
+    ]
+  },
+  "triangles": 766,
+  "files": {
+    "model": "rr_birch.glb",
+    "source": "rr_birch.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "trunk",
+      "swatch": "white",
+      "finish": "standard",
+      "triangles": 206,
+      "min": [
+        -0.7494,
+        0,
+        -0.3663
+      ],
+      "max": [
+        0.9686,
+        8.4796,
+        0.2709
+      ]
+    },
+    {
+      "name": "crown",
+      "swatch": "leaf",
+      "finish": "standard",
+      "triangles": 560,
+      "min": [
+        -2.4271,
+        5.4042,
+        -1.6889
+      ],
+      "max": [
+        2.4441,
+        10.0977,
+        2.0939
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrBirch = await kiln.load(new GLTFLoader(), './assets/rr_birch.glb');   // 4.8712 x 10.0977 x 3.7828 m, faces +Z, stands on y = 0\nscene.add(rrBirch);\nkiln.part(rrBirch, 'trunk');   // any part by name"
+  }
+}

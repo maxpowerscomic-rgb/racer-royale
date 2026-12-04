@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_stump",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 1.5562,
+    "height": 0.61,
+    "depth": 1.7449
+  },
+  "bounds": {
+    "min": [
+      -0.7797,
+      0,
+      -0.8732
+    ],
+    "max": [
+      0.7765,
+      0.61,
+      0.8717
+    ]
+  },
+  "triangles": 278,
+  "files": {
+    "model": "rr_stump.glb",
+    "source": "rr_stump.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "stump",
+      "swatch": "bark",
+      "finish": "standard",
+      "triangles": 170,
+      "min": [
+        -0.7797,
+        0,
+        -0.8732
+      ],
+      "max": [
+        0.7765,
+        0.6,
+        0.8717
+      ]
+    },
+    {
+      "name": "top",
+      "swatch": "wood_light",
+      "finish": "standard",
+      "triangles": 108,
+      "min": [
+        -0.3759,
+        0.598,
+        -0.3939
+      ],
+      "max": [
+        0.4,
+        0.61,
+        0.3939
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrStump = await kiln.load(new GLTFLoader(), './assets/rr_stump.glb');   // 1.5562 x 0.61 x 1.7449 m, faces +Z, stands on y = 0\nscene.add(rrStump);\nkiln.part(rrStump, 'stump');   // any part by name"
+  }
+}

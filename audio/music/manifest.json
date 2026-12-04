@@ -1,0 +1,6 @@
+{
+  "tracks": [
+    { "file": "desert-rally.mp3", "title": "Desert Rally", "bpm": 160 },
+    { "file": "overdrive.mp3", "title": "Overdrive", "bpm": 172 }
+  ]
+}

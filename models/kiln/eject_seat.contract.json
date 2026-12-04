@@ -1,0 +1,152 @@
+{
+  "kiln": 1,
+  "name": "eject_seat",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 0.716,
+    "height": 1.1461,
+    "depth": 0.84
+  },
+  "bounds": {
+    "min": [
+      -0.358,
+      0,
+      -0.46
+    ],
+    "max": [
+      0.358,
+      1.1461,
+      0.38
+    ]
+  },
+  "triangles": 1552,
+  "files": {
+    "model": "eject_seat.glb",
+    "source": "eject_seat.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "seat_shell",
+      "swatch": "black",
+      "finish": "satin",
+      "triangles": 684,
+      "min": [
+        -0.2975,
+        0.26,
+        -0.4506
+      ],
+      "max": [
+        0.2975,
+        1.1461,
+        0.27
+      ]
+    },
+    {
+      "name": "cushions",
+      "swatch": "red",
+      "finish": "satin",
+      "triangles": 220,
+      "min": [
+        -0.2,
+        0.335,
+        -0.347
+      ],
+      "max": [
+        0.2,
+        1.1016,
+        0.24
+      ]
+    },
+    {
+      "name": "sled",
+      "swatch": "steel",
+      "finish": "metal",
+      "triangles": 196,
+      "min": [
+        -0.358,
+        0.0708,
+        -0.46
+      ],
+      "max": [
+        0.358,
+        0.26,
+        0.38
+      ]
+    },
+    {
+      "name": "rocket_pack",
+      "swatch": "iron_dark",
+      "finish": "metal",
+      "triangles": 452,
+      "min": [
+        -0.218,
+        0,
+        -0.2437
+      ],
+      "max": [
+        0.218,
+        0.21,
+        0.1637
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [
+    {
+      "name": "driver",
+      "node": "anchor_driver",
+      "at": [
+        0,
+        0.38,
+        -0.07
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "chute",
+      "node": "anchor_chute",
+      "at": [
+        0,
+        1.06,
+        -0.36
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "thrust",
+      "node": "anchor_thrust",
+      "at": [
+        0,
+        0,
+        -0.04
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst ejectSeat = await kiln.load(new GLTFLoader(), './assets/eject_seat.glb');   // 0.716 x 1.1461 x 0.84 m, faces +Z, stands on y = 0\nscene.add(ejectSeat);\nkiln.anchor(ejectSeat, 'driver').add(heldThing);   // attach something at a named point\nkiln.part(ejectSeat, 'seat_shell');   // any part by name"
+  }
+}
