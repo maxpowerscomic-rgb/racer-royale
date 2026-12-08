@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_canyon_backdrop",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 211.5643,
+    "height": 70,
+    "depth": 74.9624
+  },
+  "bounds": {
+    "min": [
+      -104.7072,
+      0,
+      -66.8142
+    ],
+    "max": [
+      106.8571,
+      70,
+      8.1482
+    ]
+  },
+  "triangles": 1576,
+  "files": {
+    "model": "rr_canyon_backdrop.glb",
+    "source": "rr_canyon_backdrop.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "rear_rank",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 778,
+      "min": [
+        -104.7072,
+        0,
+        -66.8142
+      ],
+      "max": [
+        106.8571,
+        70,
+        -18.8604
+      ]
+    },
+    {
+      "name": "front_rank",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 798,
+      "min": [
+        -98.9403,
+        0,
+        -24.6203
+      ],
+      "max": [
+        93.8357,
+        50,
+        8.1482
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrCanyonBackdrop = await kiln.load(new GLTFLoader(), './assets/rr_canyon_backdrop.glb');   // 211.5643 x 70 x 74.9624 m, faces +Z, stands on y = 0\nscene.add(rrCanyonBackdrop);\nkiln.part(rrCanyonBackdrop, 'rear_rank');   // any part by name"
+  }
+}

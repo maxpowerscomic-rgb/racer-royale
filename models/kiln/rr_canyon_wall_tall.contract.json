@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_canyon_wall_tall",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 40,
+    "height": 74.6598,
+    "depth": 38.5105
+  },
+  "bounds": {
+    "min": [
+      -20,
+      0,
+      -24
+    ],
+    "max": [
+      20,
+      74.6598,
+      14.5105
+    ]
+  },
+  "triangles": 29400,
+  "files": {
+    "model": "rr_canyon_wall_tall.glb",
+    "source": "rr_canyon_wall_tall.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "wall",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 27832,
+      "min": [
+        -20,
+        0,
+        -24
+      ],
+      "max": [
+        20,
+        74.6598,
+        9.8014
+      ]
+    },
+    {
+      "name": "talus",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 1568,
+      "min": [
+        -20,
+        0,
+        -15.1167
+      ],
+      "max": [
+        20,
+        5.6328,
+        14.5105
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrCanyonWallTall = await kiln.load(new GLTFLoader(), './assets/rr_canyon_wall_tall.glb');   // 40 x 74.6598 x 38.5105 m, faces +Z, stands on y = 0\nscene.add(rrCanyonWallTall);\nkiln.part(rrCanyonWallTall, 'wall');   // any part by name"
+  }
+}

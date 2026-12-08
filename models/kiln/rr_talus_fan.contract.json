@@ -1,0 +1,109 @@
+{
+  "kiln": 1,
+  "name": "rr_talus_fan",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 22.3506,
+    "height": 4.6112,
+    "depth": 6.8718
+  },
+  "bounds": {
+    "min": [
+      -11.1772,
+      -0.6034,
+      -0.4072
+    ],
+    "max": [
+      11.1734,
+      4.0078,
+      6.4646
+    ]
+  },
+  "triangles": 5874,
+  "files": {
+    "model": "rr_talus_fan.glb",
+    "source": "rr_talus_fan.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "slope",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 2586,
+      "min": [
+        -11.1772,
+        0,
+        -0.3658
+      ],
+      "max": [
+        11.1734,
+        3.8847,
+        6.0774
+      ]
+    },
+    {
+      "name": "blocks",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 468,
+      "min": [
+        -10.5971,
+        -0.6034,
+        1.0226
+      ],
+      "max": [
+        10.4084,
+        3.584,
+        6.4646
+      ]
+    },
+    {
+      "name": "stones",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 1200,
+      "min": [
+        -9.4051,
+        -0.2853,
+        0.039
+      ],
+      "max": [
+        8.0131,
+        3.9146,
+        6.2296
+      ]
+    },
+    {
+      "name": "scree",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 1620,
+      "min": [
+        -9.1408,
+        -0.1512,
+        -0.4072
+      ],
+      "max": [
+        8.9451,
+        4.0078,
+        6.0525
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrTalusFan = await kiln.load(new GLTFLoader(), './assets/rr_talus_fan.glb');   // 22.3506 x 4.6112 x 6.8718 m, faces +Z, stands on y = 0\nscene.add(rrTalusFan);\nkiln.part(rrTalusFan, 'slope');   // any part by name"
+  }
+}

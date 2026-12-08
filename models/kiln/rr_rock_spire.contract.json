@@ -10,23 +10,23 @@
     "origin": "centre of the base, resting on y = 0"
   },
   "size": {
-    "width": 1.5099,
-    "height": 2.1023,
-    "depth": 1.2935
+    "width": 1.4733,
+    "height": 2.0961,
+    "depth": 1.2589
   },
   "bounds": {
     "min": [
-      -0.7206,
+      -0.7016,
       0,
-      -0.591
+      -0.5742
     ],
     "max": [
-      0.7893,
-      2.1023,
-      0.7025
+      0.7717,
+      2.0961,
+      0.6847
     ]
   },
-  "triangles": 648,
+  "triangles": 8304,
   "files": {
     "model": "rr_rock_spire.glb",
     "source": "rr_rock_spire.kiln.js"
@@ -34,18 +34,34 @@
   "parts": [
     {
       "name": "spire",
-      "swatch": "copper",
+      "swatch": "grey",
       "finish": "standard",
-      "triangles": 648,
+      "triangles": 8218,
       "min": [
-        -0.7206,
+        -0.5488,
         0,
-        -0.591
+        -0.565
       ],
       "max": [
-        0.7893,
-        2.1023,
-        0.7025
+        0.7717,
+        2.0961,
+        0.6847
+      ]
+    },
+    {
+      "name": "rubble",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 86,
+      "min": [
+        -0.7016,
+        0.0115,
+        -0.5742
+      ],
+      "max": [
+        0.6652,
+        0.3979,
+        0.5833
       ]
     }
   ],
@@ -56,9 +72,9 @@
   "breakable": {
     "material": "stone",
     "asked": 9,
-    "pieces": 8,
-    "cracks": 18,
-    "triangles": 1692,
+    "pieces": 15,
+    "cracks": 21,
+    "triangles": 11942,
     "runtime": "kiln-break.js",
     "materials": [
       "stone"
@@ -68,6 +84,6 @@
   "states": [],
   "effects": [],
   "usage": {
-    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrRockSpire = await kiln.load(new GLTFLoader(), './assets/rr_rock_spire.glb');   // 1.5099 x 2.1023 x 1.2935 m, faces +Z, stands on y = 0\nscene.add(rrRockSpire);\nkiln.part(rrRockSpire, 'spire');   // any part by name\nimport { kilnBreak } from './kiln-break.js';   // once: kilnBreak.setup({ scene })  or  kilnBreak.setup({ scene, rapier: RAPIER, world });  every frame: kilnBreak.update(dt)\nkilnBreak.hit(rrRockSpire, { point, direction, force: 1 });   // breaks where it is hit; kilnBreak.shatter(rrRockSpire) breaks all of it, kilnBreak.repair(rrRockSpire) mends it"
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrRockSpire = await kiln.load(new GLTFLoader(), './assets/rr_rock_spire.glb');   // 1.4733 x 2.0961 x 1.2589 m, faces +Z, stands on y = 0\nscene.add(rrRockSpire);\nkiln.part(rrRockSpire, 'spire');   // any part by name\nimport { kilnBreak } from './kiln-break.js';   // once: kilnBreak.setup({ scene })  or  kilnBreak.setup({ scene, rapier: RAPIER, world });  every frame: kilnBreak.update(dt)\nkilnBreak.hit(rrRockSpire, { point, direction, force: 1 });   // breaks where it is hit; kilnBreak.shatter(rrRockSpire) breaks all of it, kilnBreak.repair(rrRockSpire) mends it"
   }
 }

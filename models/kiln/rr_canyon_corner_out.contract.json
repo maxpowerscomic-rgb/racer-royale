@@ -1,0 +1,77 @@
+{
+  "kiln": 1,
+  "name": "rr_canyon_corner_out",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 39.2497,
+    "height": 31.3041,
+    "depth": 32.1863
+  },
+  "bounds": {
+    "min": [
+      -20,
+      0,
+      -22.5966
+    ],
+    "max": [
+      19.2497,
+      31.3041,
+      9.5897
+    ]
+  },
+  "triangles": 21976,
+  "files": {
+    "model": "rr_canyon_corner_out.glb",
+    "source": "rr_canyon_corner_out.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "wall",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 15522,
+      "min": [
+        -20,
+        0,
+        -22.5966
+      ],
+      "max": [
+        15.5137,
+        31.3041,
+        3.4597
+      ]
+    },
+    {
+      "name": "talus",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 6454,
+      "min": [
+        -20,
+        0,
+        -14.3408
+      ],
+      "max": [
+        19.2497,
+        5.5151,
+        9.5897
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [],
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrCanyonCornerOut = await kiln.load(new GLTFLoader(), './assets/rr_canyon_corner_out.glb');   // 39.2497 x 31.3041 x 32.1863 m, faces +Z, stands on y = 0\nscene.add(rrCanyonCornerOut);\nkiln.part(rrCanyonCornerOut, 'wall');   // any part by name"
+  }
+}
