@@ -1,207 +1,39 @@
 /*
-The Bruiser: RacerRoyale's heavy car. An original high-riding muscle-truck racer: a long blunt bonnet with a raised
-scoop and a centre stripe, round headlights either side of a deep slatted grille, a tubular bull bar, an open cockpit
-under a roll cage, big flared fenders over oversized knobbly tyres on long-travel coil springs, a rear wing.
-Smooth glossy toy style (not toon). Faces +Z, stands on y = 0, metres. Car's LEFT is +X.
-
-SUCCESS CHECKLIST
-1. Side view: tall and chunky; the body floats above the wheels on visible springs; bonnet longer than the tail.
-2. Each wheel can rise 0.15 m and drop 0.35 m without touching bodywork (long soft suspension).
-3. Paint on the body; accent on fenders, sills, bonnet stripe and scoop, rims, springs and wing. No letters or numbers.
-4. Open cockpit with seat, wheel and dash visible under a steel roll cage.
-5. Glowing round headlights and red tail lights.
-6. Under 14,000 triangles, no ERROR lines, no shared surfaces.
-
-CONTRACT (the game depends on these names)
-wheels wheel_{front,rear}_{left,right} spin about X at the wheel centre; anchors driver_seat, gadget_front, gadget_top,
-gadget_rear, exhaust (points -Z), headlight_left, headlight_right; options paint, accent.
+The Bruiser: RacerRoyale's open-top brawler, rebuilt 2026-12-07 in the dagger-and-blade direction. Original design: a raised dagger hull slung between
+four standing blade fenders, long-travel suspension in the open, a raked roll cage and a tall wing.
+CONTRACT: wheel_{front,rear}_{left,right} spin about X; the seven anchors; options paint, accent, wing.
 */
-export const meta = { name: 'bruiser', budget: 14000, origin: 'base', scaleClass: 'vehicle' };
-
-const WHEELS = ['wheel_front_left', 'wheel_front_right', 'wheel_rear_left', 'wheel_rear_right'];
-const RIMS = WHEELS.map((w) => w + '_rim');
-const PAINTED = ['body_shell', 'mirrors'];
-const ACCENT = ['fenders', 'sills', 'bonnet_stripe', 'bonnet_scoop', 'springs', 'rear_wing', 'headlight_rings', ...RIMS];
+export const meta = { name: 'bruiser', detail: 'high', budget: 26000, texture: 2048, painted: 0.2, lods: [0.4, 0.12, 0.04], scaleClass: 'vehicle' };
+const C = { blue: '#1f5fc4', white: '#ece9e2', red: '#c22420', purple: '#5b2da0', green: '#2c8a48', orange: '#e8701d', teal: '#12908f', black: '#1b1c20', yellow: '#f2bb1c', gold: '#c99a35' };
+// Paint and accent surfaces bake neutral (white) with tint: true; the game paints them. The pipeline (RacerRoyale tools/kiln-cars.mjs) rebuilds with KILN_TINT=#000000 to find where the paint shows.
+const TINT = (typeof process !== 'undefined' && process.env && process.env.KILN_TINT) || '#ffffff';
 export const options = {
-  paint: { label: 'Paint', on: PAINTED, choices: ['blue', 'white', 'red', 'purple', 'green', 'orange', 'teal', 'black'], default: 'blue' },
-  accent: { label: 'Accent', on: ACCENT, choices: ['yellow', 'red', 'white', 'black', 'gold', 'teal', 'orange'], default: 'yellow' },
-  wing: { label: 'Rear wing', on: ['rear_wing', 'wing_struts'], choices: ['tall', 'none'], default: 'tall' },
+  paint: { label: 'Paint', on: ['body_shell', 'fenders'], choices: ['blue', 'white', 'red', 'purple', 'green', 'orange', 'teal', 'black'], default: 'blue' }, accent: { label: 'Accent', on: ['rear_wing', 'springs'], choices: ['yellow', 'red', 'white', 'black', 'gold', 'teal', 'orange'], default: 'yellow' },
+  wing: { label: 'Rear wing', on: ['rear_wing'], choices: ['tall', 'none'], default: 'tall' },
 };
-
-const spin = (v) => Object.fromEntries(WHEELS.map((w) => [w, v]));
-export const states = {
-  off: { glow: { headlights: 0, taillights: 0.25 } },
-  on: { glow: { headlights: 1.4, taillights: 0.8 } },
-  driving: { glow: { headlights: 1.4, taillights: 0.8 }, spin: spin(2) },
-  braking: { glow: { headlights: 1.4, taillights: 3 }, spin: spin(0.4) },
-};
-
-// Built at full size and scaled by K at the end (the owner asked for it just a little bigger than the Wedge).
-const K = 0.9;
-export default ({ box, cyl, sphere, torus, lathe, sweep, blob, hull, union, part: part0, anchor: anchor0 }, o) => {
-  const part = (name, shape, opts) => part0(name, shape.scale(K), opts.joint ? { ...opts, joint: { ...opts.joint, pivot: opts.joint.pivot.map((v) => v * K) } } : opts);
-  const anchor = (name, at, opts) => anchor0(name, at.map((v) => v * K), opts);
-  // ---------------------------------------------------------------- dimensions
-  const R = 0.54, wy = R, wx = 1.0, tw = 0.44;           // wheel radius, centre height, centre x, tyre width
-  const axF = 1.5, axR = -1.45;
-  const UP = 0.15, DOWN = 0.35;
-  const GAP = 0.005;
-  const B = (w, h, d, x, y, z) => box(w, h, d).at(x, y - h / 2, z);
-  const layX = (s) => s.rot(0, 0, 90);
-  const S = (f) => [f, -f];
-  const CZ = -0.35;                                      // cockpit centre along Z (cab-back, long bonnet)
-
-  // ---------------------------------------------------------------- body: one soft sculpted mass
-  const items = [
-    { box: [0, 0.98, 0.0, 1.8, 0.68, 4.2, 0.24] },                  // main tub, floor at 0.64
-    { box: [0, 1.14, 1.15, 1.7, 0.36, 1.9, 0.2] },                  // long bonnet
-    { egg: [0, 0.96, 2.02, 0.88, 0.36, 0.32] },                         // blunt rounded nose
-    ...S(1).map((s) => ({ pill: [[s * 0.66, 1.2, 1.9], [s * 0.7, 1.24, 0.4], 0.18, 0.2] })),  // bonnet shoulders
-    { box: [0, 1.1, -1.55, 1.74, 0.42, 1.2, 0.2] },                  // rear deck
-    { egg: [0, 1.0, -2.05, 0.88, 0.34, 0.24] },                      // rounded tail
-  ];
-  let body0 = blob(items, { smooth: 0.18, detail: 0.034, tris: 1380 });
-
-  const well = (z, extra) => {
-    const c = (y) => layX(cyl(R + extra, 1.2, { seg: 22 }).at(0, -0.6, 0)).at(wx, y, z);
-    return hull(c(wy - DOWN - 0.05), c(wy + UP)).sym('x');
-  };
-  const wellCut = union(well(axF, 0.07), well(axR, 0.07));
-  const cockpit = cyl(1, 2, { seg: 24 }).scale(0.62, 1, 0.82).at(0, 0.82, CZ);
-  const grilleSlot = B(1.0, 0.3, 0.4, 0, 0.98, 2.3);
-  const lampPockets = layX(cyl(0.16, 0.4, { seg: 16 })).rot(0, 90, 0).at(0.62, 0.98, 2.2).sym('x');
-  body0 = body0.cut(wellCut, cockpit, grilleSlot);
-
-  // colour panels: slices of the one mass with a thin panel line between them
-  const rStripe = (g) => B(0.5 + 2 * g, 1, 2.6 + 2 * g, 0, 1.75, 1.0);
-  const rSill = (g) => B(3, 0.24 + 2 * g, 5, 0, 0.86 + g, 0);
-  const stripe = body0.keep(rStripe(0));
-  const sills = body0.keep(rSill(0)).cut(rStripe(GAP));
-  const bodyShell = body0.cut(rStripe(GAP), rSill(GAP), lampPockets);
-
-  // fender flares: big rounded arches over each wheel, cut by a slightly tighter well
-  const flare = (z, len) => S(1).map((s) => ({ egg: [s * 0.98, 1.0, z, 0.34, 0.38, len] }));
-  const fenders = blob([...flare(axF, 0.82), ...flare(axR, 0.8)], { smooth: 0.1, detail: 0.034, tris: 1100 })
-    .cut(union(well(axF, 0.045), well(axR, 0.045)), B(4, 1, 6, 0, 0.66, 0), body0.add(B(1.5, 1, 4.6, 0, 1.4, 0)));
-
-  const dark = (f) => (f.y < 0.7 && Math.abs(f.x) < 0.95) || (Math.hypot(f.x / 0.62, (f.z - CZ) / 0.82) < 1.01 && f.y < 1.25);
-  const glossy = { finish: 'glossy', grad: [0.0, 0.45], smooth: 70, under: 0.3 };
-  const paintC = { swatch: o.paint, ...glossy, paint: [{ swatch: 'black', where: dark }] };
-  const accentC = { swatch: o.accent, ...glossy };
-  const trim = { swatch: 'iron_dark', finish: 'satin', grad: [0.2, 0.6], smooth: 50 };
-  const tube = { swatch: 'steel', finish: 'metal', grad: [0.05, 0.5], smooth: 50 };
-
-  // ---------------------------------------------------------------- nose
-  const grille = union(B(1.02, 0.3, 0.06, 0, 0.98, 2.1),
-    ...[0.9, 0.84, 0.78].map((y) => box(0.98, 0.035, 0.05, { round: 0.015 }).at(0, y, 2.16)));
-  const headlights = sphere(1, { seg: 12 }).scale(0.12, 0.12, 0.07).at(0.62, 0.98, 2.2).sym('x');
-  const rings = torus(0.14, 0.035, { seg: 14, tube: 4 }).rot(90, 0, 0).at(0.62, 0.98, 2.19).sym('x');
-  // headlight shells fill the pockets cut into the nose
-  const lampCups = sphere(1, { seg: 10 }).scale(0.155, 0.155, 0.16).at(0.62, 0.98, 2.1).sym('x');
-  const tubeX = (y, z, w) => layX(cyl(0.055, w, { seg: 8 }).at(0, -w / 2, 0)).at(0, y, z);
-  const bull_bar = union(tubeX(0.66, 2.42, 1.6), tubeX(0.48, 2.42, 1.3),
-    ...S(0.62).map((x) => cyl(0.055, 0.34, { seg: 8 }).at(x, 0.4, 2.42)),
-    ...S(0.62).map((x) => cyl(0.05, 0.32, { seg: 8 }).rot(90, 0, 0).at(x, 0.57, 2.1)),
-    ...S(0.8).map((x) => sphere(0.055, { seg: 8 }).at(x, 0.66, 2.42)));
-  const rear_bumper = union(tubeX(0.7, -2.3, 1.5), ...S(0.5).map((x) => cyl(0.05, 0.3, { seg: 8 }).rot(-90, 0, 0).at(x, 0.7, -2.0)));
-  const taillights = box(0.34, 0.12, 0.08).at(0.6, 0.94, -2.24).sym('x');
-  const exhausts = layX(cyl(0.085, 0.36, { seg: 14 })).rot(0, 90, 0).at(0, 0.62, -2.06);
-  const exhaustIn = layX(cyl(0.06, 0.05, { seg: 14 })).rot(0, 90, 0).at(0, 0.62, -2.4);
-
-  // bonnet scoop: a raised box with a black mouth
-  const scoop = box(0.56, 0.16, 0.7, { round: 0.06 }).at(0, 1.28, 1.25).cut(B(0.44, 0.1, 0.3, 0, 1.38, 1.62));
-  const scoopMouth = B(0.44, 0.1, 0.02, 0, 1.38, 1.5);
-
-  // ---------------------------------------------------------------- cockpit and roll cage
-  const seat = union(
-    box(0.6, 0.16, 0.52, { round: 0.06 }).at(0, 0.72, CZ - 0.15),
-    box(0.62, 0.62, 0.16, { round: 0.07 }).rot(-12, 0, 0).at(0, 0.78, CZ - 0.48),
-  );
-  const steering = union(
-    torus(0.16, 0.028, { seg: 14, tube: 5 }).rot(65, 0, 0).at(0, 1.22, CZ + 0.42),
-    cyl(0.03, 0.38, { seg: 6 }).rot(-65, 0, 0).at(0, 1.22, CZ + 0.42),
-  );
-  const dash = box(1.0, 0.18, 0.26, { round: 0.06 }).at(0, 1.14, CZ + 0.66);
-  const floor = box(1.66, 0.06, 4.0).at(0, 0.62, 0);
-  const chassis = union(box(1.2, 0.16, 4.0, { round: 0.05 }).at(0, 0.48, 0),
-    ...[axF, axR].map((z) => layX(cyl(0.07, 1.7, { seg: 8 }).at(0, -0.85, 0)).at(0, wy, z)));
-  const rc = 0.045;
-  const hoop = (z, h) => sweep([[0.68, 1.15, z], [0.6, 1.15 + h, z], [0.48, 1.15 + h + 0.1, z], [-0.48, 1.15 + h + 0.1, z], [-0.6, 1.15 + h, z], [-0.68, 1.15, z]], { profile: rc, sides: 6 });
-  const cage = union(hoop(CZ - 0.55, 0.55), hoop(CZ + 0.5, 0.42),
-    ...S(0.5).map((x) => sweep([[x, 1.66, CZ + 0.5], [x, 1.79, CZ - 0.55]], { profile: rc, sides: 6 })),
-    ...S(0.5).map((x) => sweep([[x, 1.79, CZ - 0.55], [x * 0.9, 1.3, CZ - 1.25]], { profile: rc, sides: 6 })));
-  const mirrors = union(...S(0.92).map((x) => sphere(1, { seg: 6 }).scale(0.09, 0.07, 0.06).at(x, 1.4, CZ + 0.72)),
-    ...S(0.84).map((x) => cyl(0.02, 0.15, { seg: 6 }).at(x, 1.25, CZ + 0.72)));
-
-  // rear wing
-  const wingTall = o.wing !== 'none';
-  const rear_wing = box(1.9, 0.07, 0.42, { round: 0.03 }).at(0, 1.7, -1.95)
-    .add(...S(0.95).map((x) => box(0.05, 0.3, 0.5, { round: 0.02 }).at(x, 1.58, -1.95)));
-  const struts = union(...S(0.4).map((x) => box(0.08, 0.5, 0.14, { round: 0.03 }).rot(-10, 0, 0).at(x, 1.22, -1.9)));
-
-  // ---------------------------------------------------------------- suspension: coil springs and arms
-  const coil = (x, z) => {
-    const pts = [];
-    for (let i = 0; i <= 26; i++) { const a = (i / 26) * 4 * Math.PI * 2; pts.push([x + Math.cos(a) * 0.09, 0.56 + (i / 26) * 0.42, z + Math.sin(a) * 0.09]); }
-    return sweep(pts, { profile: 0.03, sides: 4 });
-  };
-  const springs = union(...S(0.66).flatMap((x) => [coil(x, axF - 0.3), coil(x, axR + 0.3)]));
-  const dampers = union(...S(0.66).flatMap((x) => [cyl(0.04, 0.5, { seg: 8 }).at(x, 0.52, axF - 0.3), cyl(0.04, 0.5, { seg: 8 }).at(x, 0.52, axR + 0.3)]));
-  const arms = union(...S(1).flatMap((s) => [axF, axR].map((z) => box(0.5, 0.07, 0.12).at(s * 0.58, 0.48, z))));
-
-  // ---------------------------------------------------------------- wheels: knobbly tyre spins; rim rides on it
-  const wheel = (name, sx, z) => {
-    const out = (s) => (sx > 0 ? s : s.mirror('x'));
-    const tyre0 = lathe([[R - 0.2, -tw / 2], [R - 0.07, -tw / 2], [R - 0.03, -tw / 2 + 0.06], [R - 0.03, tw / 2 - 0.06], [R - 0.07, tw / 2], [R - 0.2, tw / 2]], { seg: 18, closed: true });
-    const lug = (y, off) => box(0.075, 0.15, 0.14).at(R - 0.045, y, 0).rot(0, off, 0);
-    const lugs = union(lug(-tw / 2 + 0.03, 0).radial(12), lug(tw / 2 - 0.18, 15).radial(12));
-    const tyre = layX(tyre0.add(lugs));
-    const rim = layX(lathe([[0, -0.12], [R - 0.2, -0.12], [R - 0.2, 0.16], [0.3, 0.175], [0.27, 0.2], [0.14, 0.2], [0.12, 0.18], [0, 0.24]], { seg: 16 }))
-      .mirror('x').at(0.012, 0, 0);
-    const rad = (f) => Math.hypot(f.y - wy, f.z - z);
-    return [
-      part(name, out(tyre).at(sx * wx, wy, z), { swatch: 'black', finish: 'matte', grad: [0.3, 0.9], smooth: 40, under: 0.4,
-        joint: { type: 'spin', pivot: [sx * wx, wy, z], axis: [1, 0, 0] } }),
-      part(name + '_rim', out(rim).at(sx * wx, wy, z), { swatch: o.accent, ...glossy, rides: name,
-        paint: [{ swatch: 'iron_dark', where: (f) => rad(f) < 0.13 && Math.abs(f.x) > wx + 0.18 }] }),
-    ];
-  };
-
+export default (k, o) => {
+  const { box, slab, cyl, union, part, draw, vehicle: v } = k, paint = C[o.paint], acc = C[o.accent];
+  const F = { x: 0.9, y: 0.5, z: 1.35, r: 0.48, w: 0.36, rim: 'beadlock', tread: 'block' }, R = { ...F, z: -1.3 };
+  const hull = v.body([[-2.15, { top: 0.98, deck: 0.94, belt: 0.84, beltX: 0.14, deckX: 0.08, sill: 0.78 }], [-1.4, { top: 1.1, deck: 1.02, belt: 0.86, beltX: 0.52, deckX: 0.36, sill: 0.46 }], [-0.6, { top: 1.04, deck: 0.98, belt: 0.8, beltX: 0.68, deckX: 0.5, sill: 0.36 }], [0.25, { top: 1.0, deck: 0.93, belt: 0.76, beltX: 0.66, deckX: 0.47, sill: 0.36 }], [1.05, { top: 0.95, deck: 0.84, belt: 0.7, beltX: 0.48, deckX: 0.3, sill: 0.4 }], [1.8, { top: 0.8, deck: 0.7, belt: 0.6, beltX: 0.4, deckX: 0.24, sill: 0.44 }], [2.45, { top: 0.58, deck: 0.555, belt: 0.52, beltX: 0.2, deckX: 0.12, sill: 0.47 }]]);
+  const fr = v.blade([[2.3, { x: 0.82, y: 0.62, w: 0.03, up: 0.03, down: 0.03 }], [1.9, { x: 0.87, y: 0.72, w: 0.17, up: 0.22, down: 0.2, full: 0.6 }], [1.45, { x: 0.9, y: 0.76, w: 0.25, up: 0.42, down: 0.24, full: 1 }], [1.0, { x: 0.9, y: 0.74, w: 0.24, up: 0.4, down: 0.3, full: 1 }], [0.55, { x: 0.86, y: 0.64, w: 0.14, up: 0.24, down: 0.22, full: 0.5 }], [-0.1, { x: 0.78, y: 0.52, w: 0.03, up: 0.05, down: 0.06 }]], { steps: 4 });
+  const re = v.blade([[-0.1, { x: 0.86, y: 0.56, w: 0.025, up: 0.04, down: 0.06 }], [-0.65, { x: 0.89, y: 0.7, w: 0.15, up: 0.26, down: 0.24, full: 0.6 }], [-1.1, { x: 0.91, y: 0.78, w: 0.26, up: 0.44, down: 0.3, full: 1 }], [-1.55, { x: 0.9, y: 0.82, w: 0.25, up: 0.46, down: 0.28, full: 1 }], [-2.0, { x: 0.87, y: 0.92, w: 0.14, up: 0.34, down: 0.16, full: 0.5 }], [-2.5, { x: 0.82, y: 1.16, w: 0.025, up: 0.1, down: 0.04 }]], { steps: 4 });
+  const ar = v.arches([F, R], { gap: 0.07 }), tub = v.blade([[-0.92, { y: 1.06, w: 0.36, up: 0.4, down: 0.45, full: 1 }], [-0.4, { y: 1.04, w: 0.46, up: 0.4, down: 0.56, full: 1 }], [0.15, { y: 1.0, w: 0.42, up: 0.4, down: 0.5, full: 1 }], [0.5, { y: 0.98, w: 0.24, up: 0.3, down: 0.16, full: 1 }]], { soft: true });
+  const sus = v.suspension([F, R], { ix: 0.4, lift: 0.36, r: 0.024 }), struts = v.both(union(...[[1.75, 0.66, 0.36, 0.78], [0.8, 0.74, 0.5, 0.8], [-0.85, 0.82, 0.55, 0.82], [-1.8, 0.86, 0.36, 0.84]].map(([z, y, a, b]) => v.tube([[a - 0.08, y, z], [b, y + 0.04, z]], 0.022, 7))));
+  const cage = union(...[0.5, -0.5].flatMap((x) => [v.tube([[x * 0.88, 0.94, 0.42], [x * 0.84, 1.44, -0.12], [x * 0.8, 1.5, -0.72], [x * 0.7, 1.04, -1.6]], 0.03, 9), v.tube([[x, 0.94, -0.82], [x * 0.8, 1.5, -0.72]], 0.03, 9)]), v.tube([[-0.42, 1.44, -0.12], [0.42, 1.44, -0.12]], 0.026, 8), v.tube([[-0.4, 1.5, -0.72], [0.4, 1.5, -0.72]], 0.03, 8), v.tube([[-0.4, 1.5, -0.72], [0.46, 1.0, -0.82]], 0.022, 7), v.tube([[0.4, 1.5, -0.72], [-0.46, 1.0, -0.82]], 0.022, 7));
+  const bash = union(v.tube([[-0.46, 0.5, 2.05], [-0.4, 0.44, 2.5], [0.4, 0.44, 2.5], [0.46, 0.5, 2.05]], 0.03), v.tube([[-0.26, 0.44, 2.5], [-0.2, 0.66, 2.42], [0.2, 0.66, 2.42], [0.26, 0.44, 2.5]], 0.024));
+  const floor = k.extrude([[-0.62, -1.0], [-0.7, 0.3], [-0.4, 1.9], [0.4, 1.9], [0.7, 0.3], [0.62, -1.0], [0.36, -1.9], [-0.36, -1.9]], 0.04).at(0, 0.32, 0), rails = v.both(v.tube([[0.5, 0.36, 0.95], [0.92, 0.36, 0.62], [0.94, 0.36, -0.55], [0.5, 0.36, -0.9]], 0.036));
+  const lamps = v.both(slab([[0.11, 0.5], [0.23, 0.53], [0.22, 0.6], [0.11, 0.56]], 0.14).at(0, 0, 2.28)), spots = [-0.27, -0.09, 0.09, 0.27].map((x) => { const q = v.lamp({ r: 0.065, depth: 0.09 }); return { b: q.bezel.at(x, 1.53, -0.1), l: q.lens.at(x, 1.53, -0.1) }; });
+  const eng = union(box(0.4, 0.2, 0.5, { round: 0.03, seg: 1 }).at(0, 1.02, -1.45), ...[-1.62, -1.46, -1.3].flatMap((z) => [-0.12, 0.12].map((x) => cyl(0.045, 0.13, { seg: 12, r2: 0.06 }).at(x, 1.2, z)))), pipes = v.both(union(v.tube([[0.2, 1.06, -1.3], [0.36, 1.06, -1.5], [0.3, 0.96, -2.0], [0.22, 0.92, -2.3]], 0.042, 10), v.exhaust(0.062, 0.2).at(0.22, 0.92, -2.24)));
+  const wear = { wear: 0.12, dirt: 0.45, dirtColor: '#80603f' }, black = { type: 'plastic', color: '#1b1c20', rough: 0.55, wear: 0, dirt: 0.5, dirtColor: '#80603f' }, ink = { groove: 0.006, width: 0.009 };
   return [
-    part('body_shell', bodyShell, paintC),
-    part('bonnet_stripe', stripe, accentC),
-    part('sills', sills, accentC),
-    part('fenders', fenders, accentC),
-    part('bonnet_scoop', scoop, accentC),
-    part('scoop_mouth', scoopMouth, { swatch: 'black', finish: 'satin', grad: 'flat' }),
-    part('grille', grille, trim),
-    part('headlight_cups', lampCups, { swatch: 'iron_dark', finish: 'satin', grad: 'flat' }),
-    part('headlight_rings', rings, accentC),
-    part('headlights', headlights, { swatch: 'white', finish: 'glow', grad: 'flat', smooth: 60 }),
-    part('bull_bar', bull_bar, tube),
-    part('rear_bumper', rear_bumper, tube),
-    part('taillights', taillights, { swatch: 'crimson', finish: 'glow', grad: 'flat', smooth: 60 }),
-    part('exhaust_pipes', exhausts, { swatch: 'steel', finish: 'chrome', smooth: 50 }),
-    part('exhaust_holes', exhaustIn, { swatch: 'black', finish: 'matte', grad: 'flat' }),
-    part('seat', seat, { swatch: 'grey', finish: 'satin', grad: [0.2, 0.8], smooth: 50 }),
-    part('steering_wheel', steering, { swatch: 'iron_dark', finish: 'satin', smooth: 50 }),
-    part('dash', dash, trim),
-    part('floor', floor, { swatch: 'iron_dark', grad: 'flat' }),
-    part('chassis', chassis, { swatch: 'iron_dark', finish: 'satin', grad: [0.3, 0.8], smooth: 40 }),
-    part('roll_cage', cage, tube),
-    part('mirrors', mirrors, { swatch: o.paint, ...glossy }),
-    ...(wingTall ? [part('rear_wing', rear_wing, accentC), part('wing_struts', struts, trim)] : []),
-    part('springs', springs, { swatch: o.accent, finish: 'glossy', smooth: 50 }),
-    part('dampers', dampers, { swatch: 'steel', finish: 'metal', smooth: 50 }),
-    part('arms', arms, trim),
-    ...wheel('wheel_front_left', 1, axF), ...wheel('wheel_front_right', -1, axF),
-    ...wheel('wheel_rear_left', 1, axR), ...wheel('wheel_rear_right', -1, axR),
-    anchor('driver_seat', [0, 0.8, CZ - 0.15]),
-    anchor('gadget_front', [0, 1.3, 1.9]),
-    anchor('gadget_top', [0, 1.95, CZ - 0.05]),
-    anchor('gadget_rear', [0, 1.1, -2.25], { rot: [0, 180, 0] }),
-    anchor('exhaust', [0, 0.62, -2.4], { rot: [0, 180, 0] }),
-    anchor('headlight_left', [0.62, 0.98, 2.26]),
-    anchor('headlight_right', [-0.62, 0.98, 2.26]),
+    part('body_shell', hull.cut(tub, box(0.5, 0.3, 0.64).at(0, 0.98, -1.46), lamps), { surf: { type: 'paint', color: TINT, tint: true, ...wear }, smooth: 32 }), part('fenders', v.both(union(fr, re)).cut(ar.cut), { surf: { type: 'paint', color: TINT, tint: true, ...wear }, smooth: 32 }),
+    part('headlights', union(lamps, ...spots.map((q) => q.l)), { swatch: 'glow_gold', finish: 'glow' }), part('trim', union(...spots.map((q) => q.b), floor, v.steering().at(0, 0.98, 0.08)), { surf: black }), part('cage', union(cage, struts), { surf: { type: 'paint', color: '#2a2c31', rough: 0.45, wear: 0.2 } }), part('bash_bar', union(bash, rails), { surf: { type: 'metal', rough: 0.35, dirt: 0.4 } }),
+    part('suspension', sus.arms, { surf: { type: 'iron', wear: 0.5 } }), part('springs', sus.coils, { surf: { type: 'paint', color: TINT, tint: true, wear: 0 } }), part('seat', v.seat().at(0, 0.6, -0.55), { surf: { type: 'leather', color: '#a8261f' } }), part('engine', eng, { surf: { type: 'metal', rough: 0.3, dirt: 0.4 } }), part('exhausts', pipes, { surf: { type: 'metal', color: '#cfa778', rough: 0.25 } }),
+    part('taillights', v.both(slab([[0, 0], [0.04, 0], [0.04, 0.17], [0, 0.2]], 0.03).at(0.84, 0.98, -2.27)), { swatch: 'red', finish: 'glow' }), o.wing === 'tall' && part('rear_wing', v.wing(1.5, { height: 0.55, chord: 0.42, plate: 0.3, posts: 0.28, tilt: 10 }).at(0, 1.0, -1.98), { surf: { type: 'paint', color: TINT, tint: true, wear: 0.12 } }),
+    ...v.wheels([F, R], { rim: { surf: { type: 'metal', color: '#e0b02c', rough: 0.35, dirt: 0.4 } } }),
+    draw('top', [{ poly: [[-0.5, 2.6], [0.5, 2.6], [0.5, 2.05], [0, 1.6], [-0.5, 2.05]], color: acc }, { poly: [[-0.13, 1.5], [0.13, 1.5], [0.24, 0.5], [-0.24, 0.5]], color: '#f2efe6' }, { text: '07', at: [0, 0.95], size: 0.26, color: C.black, italic: true }, { line: [[-0.36, 0.6], [-0.28, 1.5], [0.28, 1.5], [0.36, 0.6]], ...ink }], { on: ['body_shell'] }),
+    draw('side', [{ poly: [[2.5, 0.4], [1.72, 0.4], [1.42, 1.3], [1.75, 1.3], [2.5, 0.9]], color: acc }, { line: [[1.62, 0.4], [1.3, 1.3]], color: '#f2efe6', width: 0.06 }, { poly: [[-1.75, 0.4], [-1.5, 1.4], [-2.6, 1.4], [-2.6, 0.7]], color: acc }, { line: [[-1.66, 0.4], [-1.4, 1.4]], color: '#f2efe6', width: 0.06 }, { text: 'KNUCKLE', at: [0.48, 0.67], size: 0.12, color: '#f2efe6', italic: true, turn: 10 }, { text: '07', at: [-2.0, 1.04], size: 0.2, color: C.black, italic: true }], { on: ['fenders'], wrap: true }),
+    draw('side', [{ text: 'GRITLINE', at: [-0.2, 0.62], size: 0.15, color: acc, italic: true }, { line: [[0.6, 0.48], [-0.9, 0.48]], color: acc, width: 0.035 }], { on: ['body_shell'], range: [0.52, 9] }),
+    ...v.anchors({ seat: [0, 0.8, -0.45], front: [0, 1.1, 1.6], top: [0, 1.6, -0.45], rear: [0, 1.1, -2.2], exhaust: [0, 0.92, -2.45], lamp: [0.27, 0.66, 2.1] }),
   ];
 };
