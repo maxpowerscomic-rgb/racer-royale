@@ -1,0 +1,116 @@
+{
+  "kiln": 1,
+  "name": "rr_rock_small",
+  "placeholder": false,
+  "style": "standard",
+  "conventions": {
+    "units": "metres",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of the base, resting on y = 0"
+  },
+  "size": {
+    "width": 0.7229,
+    "height": 0.5162,
+    "depth": 0.6354
+  },
+  "bounds": {
+    "min": [
+      -0.3614,
+      0,
+      -0.3177
+    ],
+    "max": [
+      0.3614,
+      0.5162,
+      0.3177
+    ]
+  },
+  "triangles": 350,
+  "files": {
+    "model": "rr_rock_small.glb",
+    "source": "rr_rock_small.kiln.js"
+  },
+  "parts": [
+    {
+      "name": "rock",
+      "swatch": "grey",
+      "finish": "standard",
+      "triangles": 350,
+      "min": [
+        -0.3614,
+        0,
+        -0.3177
+      ],
+      "max": [
+        0.3614,
+        0.5162,
+        0.3177
+      ]
+    }
+  ],
+  "groups": [],
+  "joints": [],
+  "anchors": [],
+  "options": [
+    {
+      "key": "variant",
+      "label": "Variant",
+      "on": [
+        "rock"
+      ],
+      "choices": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "value": "f"
+    },
+    {
+      "key": "form",
+      "label": "Form",
+      "on": [
+        "rock"
+      ],
+      "choices": [
+        "chunk",
+        "flat",
+        "tall",
+        "split"
+      ],
+      "value": "split"
+    },
+    {
+      "key": "theme",
+      "label": "Theme",
+      "on": [
+        "rock"
+      ],
+      "choices": [
+        "desert",
+        "snow"
+      ],
+      "value": "snow"
+    }
+  ],
+  "breakable": {
+    "material": "stone",
+    "asked": 6,
+    "pieces": 8,
+    "cracks": 11,
+    "triangles": 870,
+    "runtime": "kiln-break.js",
+    "materials": [
+      "stone"
+    ],
+    "force": "0.2 a tap, 1 a thrown rock or a bullet, 5 a sledgehammer or a grenade, 50 a car, 500 a giant foot or a bomb"
+  },
+  "states": [],
+  "effects": [],
+  "usage": {
+    "threejs": "import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nimport { kiln } from './kiln-runtime.js';\nconst rrRockSmall = await kiln.load(new GLTFLoader(), './assets/rr_rock_small.glb');   // 0.7229 x 0.5162 x 0.6354 m, faces +Z, stands on y = 0\nscene.add(rrRockSmall);\nkiln.part(rrRockSmall, 'rock');   // any part by name\nimport { kilnBreak } from './kiln-break.js';   // once: kilnBreak.setup({ scene })  or  kilnBreak.setup({ scene, rapier: RAPIER, world });  every frame: kilnBreak.update(dt)\nkilnBreak.hit(rrRockSmall, { point, direction, force: 1 });   // breaks where it is hit; kilnBreak.shatter(rrRockSmall) breaks all of it, kilnBreak.repair(rrRockSmall) mends it"
+  }
+}
