@@ -1,0 +1,102 @@
+{
+  "kiln": 1,
+  "type": "surface",
+  "name": "rr_ice",
+  "about": "Cracked glaze ice",
+  "source": "surfaces/rr_ice.surface.kiln.js",
+  "tile": {
+    "metres": 5,
+    "note": "one copy of the texture covers this many metres on a side"
+  },
+  "sizes": [
+    1024,
+    512
+  ],
+  "seed": 47,
+  "palette": {
+    "frost": "#f2f8ff",
+    "light": "#cfe6f6",
+    "base": "#a9d0ea",
+    "deep": "#74a9d2"
+  },
+  "maps": {
+    "color": {
+      "colorSpace": "srgb",
+      "note": "base colour, light and shade painted in (coloured cavities, lit crests)"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "convention": "OpenGL (+Y green), tangent space, v up the image: Three.js normalMap as is",
+      "bump": 0.8
+    },
+    "roughness": {
+      "colorSpace": "linear"
+    },
+    "height": {
+      "colorSpace": "linear",
+      "note": "0..1 between the variant's height range in metres (variants[].height)"
+    },
+    "ao": {
+      "colorSpace": "linear",
+      "note": "ambient occlusion from the height"
+    },
+    "orh": {
+      "colorSpace": "linear",
+      "r": "ao",
+      "g": "roughness",
+      "b": "height",
+      "note": "one image for games: aoMap reads R, roughnessMap reads G. Not a metalness map."
+    }
+  },
+  "files": {
+    "color": "rr_ice-v{variant}-color-{size}.webp",
+    "normal": "rr_ice-v{variant}-normal-{size}.webp",
+    "roughness": "rr_ice-v{variant}-roughness-{size}.webp",
+    "height": "rr_ice-v{variant}-height-{size}.webp",
+    "ao": "rr_ice-v{variant}-ao-{size}.webp",
+    "orh": "rr_ice-v{variant}-orh-{size}.webp"
+  },
+  "masters": "rr_ice-v{variant}-{map}-1024.png",
+  "variants": [
+    {
+      "n": 1,
+      "seed": 47000,
+      "mean": {
+        "color": "#b9d7ed",
+        "roughness": 0.34,
+        "ao": 0.993
+      },
+      "height": [
+        -0.0054,
+        0.002
+      ]
+    }
+  ],
+  "mean": {
+    "color": "#b9d7ed",
+    "roughness": 0.34,
+    "ao": 0.993
+  },
+  "tiling": {
+    "seamless": true,
+    "rotate": true,
+    "fade": [
+      40,
+      140
+    ],
+    "runtime": "kiln-surface.js",
+    "note": "rotate is off for surfaces with a direction (ripples, strata, tyre wear)"
+  },
+  "review": {
+    "score": 76,
+    "seams": 0.65,
+    "repeat": 3.68,
+    "repeatGrazing": 4.19,
+    "structure": 0.012,
+    "contrast": 20.3,
+    "normal": 0.017
+  },
+  "usage": {
+    "threejs": "import { loadKilnSurface, applyKilnSurface } from './kiln-surface.js';\nconst rrIce = await loadKilnSurface('./rr_ice.contract.json');   // smallest exported size, variant 1\nconst ground = new THREE.MeshStandardMaterial();\napplyKilnSurface(ground, rrIce, { mapping: 'world', fade: [40, 140] });   // world X/Z, 5 m per tile, stochastic, fades to the mean far away\n// keep your own colours and borrow the detail:  applyKilnSurface(mat, rrIce, { mode: 'detail' })\n// plain Three.js: map = color (sRGB), normalMap = normal, roughnessMap = aoMap = orh, texture.repeat = metres / 5"
+  }
+}
