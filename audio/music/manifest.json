@@ -1,6 +1,9 @@
 {
   "tracks": [
     { "file": "desert-rally.mp3", "title": "Desert Rally", "bpm": 160 },
-    { "file": "overdrive.mp3", "title": "Overdrive", "bpm": 172 }
+    { "file": "overdrive.mp3", "title": "Overdrive", "bpm": 172 },
+    { "file": "showstopper.mp3", "title": "Showstopper", "bpm": 168 },
+    { "file": "redline-rumble.mp3", "title": "Redline Rumble", "bpm": 174 },
+    { "file": "big-league-stomp.mp3", "title": "Big League Stomp", "bpm": 152 }
   ]
 }

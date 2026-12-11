@@ -1,0 +1,440 @@
+{
+ "base": "audio/",
+ "note": "Made on the ElevenLabs free plan: not cleared for commercial use. Complete set from reviews/sound/sound-triggers.md plus UI sounds.",
+ "sounds": {
+  "engine/light-idle": [
+   "engine/light-idle.mp3"
+  ],
+  "engine/light-low-on": [
+   "engine/light-low-on.mp3"
+  ],
+  "engine/light-low-off": [
+   "engine/light-low-off.mp3"
+  ],
+  "engine/light-mid-on": [
+   "engine/light-mid-on.mp3"
+  ],
+  "engine/light-high-on": [
+   "engine/light-high-on.mp3"
+  ],
+  "engine/light-high-off": [
+   "engine/light-high-off.mp3"
+  ],
+  "engine/light-limiter": [
+   "engine/light-limiter.mp3"
+  ],
+  "engine/medium-low-on": [
+   "engine/medium-low-on.mp3"
+  ],
+  "engine/medium-mid-off": [
+   "engine/medium-mid-off.mp3"
+  ],
+  "engine/medium-high-on": [
+   "engine/medium-high-on.mp3"
+  ],
+  "engine/medium-high-off": [
+   "engine/medium-high-off.mp3"
+  ],
+  "engine/heavy-mid-off": [
+   "engine/heavy-mid-off.mp3"
+  ],
+  "engine/light-mid-off": [
+   "engine/light-mid-off.mp3"
+  ],
+  "engine/medium-low-off": [
+   "engine/medium-low-off.mp3"
+  ],
+  "engine/medium-idle": [
+   "engine/medium-idle.mp3"
+  ],
+  "engine/medium-limiter": [
+   "engine/medium-limiter.mp3"
+  ],
+  "engine/heavy-idle": [
+   "engine/heavy-idle.mp3"
+  ],
+  "engine/heavy-low-off": [
+   "engine/heavy-low-off.mp3"
+  ],
+  "engine/heavy-low-on": [
+   "engine/heavy-low-on.mp3"
+  ],
+  "engine/heavy-mid-on": [
+   "engine/heavy-mid-on.mp3"
+  ],
+  "sfx/turbo-red-whine": [
+   "sfx/turbo-red-whine.mp3"
+  ],
+  "engine/turbo-spool": [
+   "engine/turbo-spool.mp3"
+  ],
+  "sfx/turbo-red-rattle": [
+   "sfx/turbo-red-rattle.mp3"
+  ],
+  "sfx/turbo-empty": [
+   "sfx/turbo-empty.mp3"
+  ],
+  "sfx/turbo-refilled": [
+   "sfx/turbo-refilled.mp3"
+  ],
+  "sfx/wind-speed": [
+   "sfx/wind-speed.mp3"
+  ],
+  "sfx/tyre-tarmac": [
+   "sfx/tyre-tarmac.mp3"
+  ],
+  "sfx/turbo-red-alarm": [
+   "sfx/turbo-red-alarm.mp3"
+  ],
+  "sfx/tyre-hardpan": [
+   "sfx/tyre-hardpan.mp3"
+  ],
+  "sfx/tyre-sand": [
+   "sfx/tyre-sand.mp3"
+  ],
+  "sfx/tyre-snow": [
+   "sfx/tyre-snow.mp3"
+  ],
+  "engine/shift-up": [
+   "engine/shift-up.mp3",
+   "engine/shift-up-2.mp3",
+   "engine/shift-up-3.mp3"
+  ],
+  "engine/shift-down": [
+   "engine/shift-down.mp3",
+   "engine/shift-down-2.mp3",
+   "engine/shift-down-3.mp3"
+  ],
+  "engine/turbo-blowoff": [
+   "engine/turbo-blowoff.mp3",
+   "engine/turbo-blowoff-2.mp3",
+   "engine/turbo-blowoff-3.mp3"
+  ],
+  "engine/heavy-high-on": [
+   "engine/heavy-high-on.mp3"
+  ],
+  "engine/heavy-high-off": [
+   "engine/heavy-high-off.mp3"
+  ],
+  "engine/heavy-limiter": [
+   "engine/heavy-limiter.mp3"
+  ],
+  "sfx/tyre-ice": [
+   "sfx/tyre-ice.mp3"
+  ],
+  "sfx/tyre-mud": [
+   "sfx/tyre-mud.mp3"
+  ],
+  "sfx/jump-launch": [
+   "sfx/jump-launch.mp3",
+   "sfx/jump-launch-2.mp3",
+   "sfx/jump-launch-3.mp3"
+  ],
+  "sfx/landing-soft": [
+   "sfx/landing-soft.mp3",
+   "sfx/landing-soft-2.mp3",
+   "sfx/landing-soft-3.mp3"
+  ],
+  "sfx/landing-hard": [
+   "sfx/landing-hard.mp3",
+   "sfx/landing-hard-2.mp3",
+   "sfx/landing-hard-3.mp3"
+  ],
+  "sfx/landing-bottom": [
+   "sfx/landing-bottom.mp3",
+   "sfx/landing-bottom-2.mp3",
+   "sfx/landing-bottom-3.mp3"
+  ],
+  "sfx/car-scrape": [
+   "sfx/car-scrape.mp3",
+   "sfx/car-scrape-2.mp3",
+   "sfx/car-scrape-3.mp3",
+   "sfx/car-scrape-4.mp3"
+  ],
+  "sfx/car-bump": [
+   "sfx/car-bump.mp3",
+   "sfx/car-bump-2.mp3",
+   "sfx/car-bump-3.mp3",
+   "sfx/car-bump-4.mp3"
+  ],
+  "sfx/car-slam": [
+   "sfx/car-slam.mp3",
+   "sfx/car-slam-2.mp3",
+   "sfx/car-slam-3.mp3",
+   "sfx/car-slam-4.mp3"
+  ],
+  "sfx/wall-hit": [
+   "sfx/wall-hit.mp3",
+   "sfx/wall-hit-2.mp3",
+   "sfx/wall-hit-3.mp3",
+   "sfx/wall-hit-4.mp3"
+  ],
+  "sfx/panel-break": [
+   "sfx/panel-break.mp3",
+   "sfx/panel-break-2.mp3",
+   "sfx/panel-break-3.mp3"
+  ],
+  "sfx/panel-fall": [
+   "sfx/panel-fall.mp3",
+   "sfx/panel-fall-2.mp3",
+   "sfx/panel-fall-3.mp3"
+  ],
+  "sfx/roof-crunch": [
+   "sfx/roof-crunch.mp3",
+   "sfx/roof-crunch-2.mp3"
+  ],
+  "sfx/ram-hit": [
+   "sfx/ram-hit.mp3",
+   "sfx/ram-hit-2.mp3"
+  ],
+  "sfx/tyre-bang": [
+   "sfx/tyre-bang.mp3",
+   "sfx/tyre-bang-2.mp3",
+   "sfx/tyre-bang-3.mp3"
+  ],
+  "sfx/wreck-explosion": [
+   "sfx/wreck-explosion.mp3",
+   "sfx/wreck-explosion-2.mp3",
+   "sfx/wreck-explosion-3.mp3"
+  ],
+  "sfx/wreck-explosion-slow": [
+   "sfx/wreck-explosion-slow.mp3",
+   "sfx/wreck-explosion-slow-2.mp3"
+  ],
+  "sfx/ram-deploy": [
+   "sfx/ram-deploy.mp3",
+   "sfx/ram-deploy-2.mp3"
+  ],
+  "sfx/ram-retract": [
+   "sfx/ram-retract.mp3",
+   "sfx/ram-retract-2.mp3"
+  ],
+  "sfx/tyre-flap": [
+   "sfx/tyre-flap.mp3"
+  ],
+  "sfx/tyre-reinflate": [
+   "sfx/tyre-reinflate.mp3"
+  ],
+  "sfx/crampon-bite": [
+   "sfx/crampon-bite.mp3",
+   "sfx/crampon-bite-2.mp3"
+  ],
+  "sfx/crampon-grind": [
+   "sfx/crampon-grind.mp3"
+  ],
+  "sfx/crampon-release": [
+   "sfx/crampon-release.mp3",
+   "sfx/crampon-release-2.mp3"
+  ],
+  "sfx/countdown-go": [
+   "sfx/countdown-go.mp3"
+  ],
+  "sfx/knockout": [
+   "sfx/knockout.mp3"
+  ],
+  "sfx/life-lost": [
+   "sfx/life-lost.mp3"
+  ],
+  "sfx/last-life": [
+   "sfx/last-life.mp3"
+  ],
+  "sfx/finish": [
+   "sfx/finish.mp3"
+  ],
+  "sfx/win": [
+   "sfx/win.mp3"
+  ],
+  "sfx/loss": [
+   "sfx/loss.mp3"
+  ],
+  "sfx/results-tally": [
+   "sfx/results-tally.mp3"
+  ],
+  "sfx/hazard-warning": [
+   "sfx/hazard-warning.mp3"
+  ],
+  "sfx/deathdrop-warning": [
+   "sfx/deathdrop-warning.mp3"
+  ],
+  "sfx/skid-tarmac": [
+   "sfx/skid-tarmac.mp3"
+  ],
+  "sfx/skid-loose": [
+   "sfx/skid-loose.mp3"
+  ],
+  "sfx/splash": [
+   "sfx/splash.mp3",
+   "sfx/splash-2.mp3",
+   "sfx/splash-3.mp3"
+  ],
+  "sfx/airtime-wind": [
+   "sfx/airtime-wind.mp3"
+  ],
+  "sfx/debris": [
+   "sfx/debris.mp3",
+   "sfx/debris-2.mp3",
+   "sfx/debris-3.mp3",
+   "sfx/debris-4.mp3"
+  ],
+  "sfx/canyon-fall": [
+   "sfx/canyon-fall.mp3",
+   "sfx/canyon-fall-2.mp3"
+  ],
+  "sfx/canyon-impact": [
+   "sfx/canyon-impact.mp3",
+   "sfx/canyon-impact-2.mp3"
+  ],
+  "sfx/eject": [
+   "sfx/eject.mp3",
+   "sfx/eject-2.mp3"
+  ],
+  "sfx/parachute": [
+   "sfx/parachute.mp3",
+   "sfx/parachute-2.mp3"
+  ],
+  "sfx/airdrop-whoosh": [
+   "sfx/airdrop-whoosh.mp3",
+   "sfx/airdrop-whoosh-2.mp3"
+  ],
+  "sfx/dropin-land": [
+   "sfx/dropin-land.mp3",
+   "sfx/dropin-land-2.mp3"
+  ],
+  "sfx/stomped": [
+   "sfx/stomped.mp3"
+  ],
+  "sfx/jumpjacks": [
+   "sfx/jumpjacks.mp3",
+   "sfx/jumpjacks-2.mp3"
+  ],
+  "sfx/barrel-roll": [
+   "sfx/barrel-roll.mp3",
+   "sfx/barrel-roll-2.mp3"
+  ],
+  "sfx/clean-landing": [
+   "sfx/clean-landing.mp3",
+   "sfx/clean-landing-2.mp3"
+  ],
+  "sfx/checkpoint": [
+   "sfx/checkpoint.mp3"
+  ],
+  "sfx/section-done": [
+   "sfx/section-done.mp3"
+  ],
+  "sfx/overtake": [
+   "sfx/overtake.mp3"
+  ],
+  "sfx/take-lead": [
+   "sfx/take-lead.mp3"
+  ],
+  "sfx/final-lap": [
+   "sfx/final-lap.mp3"
+  ],
+  "sfx/pickup-repair": [
+   "sfx/pickup-repair.mp3",
+   "sfx/pickup-repair-2.mp3"
+  ],
+  "sfx/pickup-turbo": [
+   "sfx/pickup-turbo.mp3",
+   "sfx/pickup-turbo-2.mp3"
+  ],
+  "sfx/pickup-cash": [
+   "sfx/pickup-cash.mp3",
+   "sfx/pickup-cash-2.mp3"
+  ],
+  "sfx/pickup-balloon": [
+   "sfx/pickup-balloon.mp3"
+  ],
+  "sfx/crowd-bed": [
+   "sfx/crowd-bed.mp3"
+  ],
+  "sfx/crowd-cheer": [
+   "sfx/crowd-cheer.mp3",
+   "sfx/crowd-cheer-2.mp3",
+   "sfx/crowd-cheer-3.mp3"
+  ],
+  "sfx/avalanche": [
+   "sfx/avalanche.mp3",
+   "sfx/avalanche-2.mp3"
+  ],
+  "sfx/rockfall": [
+   "sfx/rockfall.mp3",
+   "sfx/rockfall-2.mp3"
+  ],
+  "sfx/gp-machine": [
+   "sfx/gp-machine.mp3",
+   "sfx/gp-machine-2.mp3"
+  ],
+  "sfx/gp-piston": [
+   "sfx/gp-piston.mp3",
+   "sfx/gp-piston-2.mp3"
+  ],
+  "sfx/desert-wind": [
+   "sfx/desert-wind.mp3"
+  ],
+  "sfx/arctic-wind": [
+   "sfx/arctic-wind.mp3"
+  ],
+  "ui/click": [
+   "ui/click.mp3"
+  ],
+  "ui/move": [
+   "ui/move.mp3"
+  ],
+  "ui/select": [
+   "ui/select.mp3"
+  ],
+  "ui/back": [
+   "ui/back.mp3"
+  ],
+  "ui/toggle-on": [
+   "ui/toggle-on.mp3"
+  ],
+  "ui/toggle-off": [
+   "ui/toggle-off.mp3"
+  ],
+  "ui/buy": [
+   "ui/buy.mp3"
+  ],
+  "ui/not-enough-cash": [
+   "ui/not-enough-cash.mp3"
+  ],
+  "ui/unlock": [
+   "ui/unlock.mp3"
+  ],
+  "sfx/glass-crack": [
+   "sfx/glass-crack.mp3",
+   "sfx/glass-crack-2.mp3",
+   "sfx/glass-crack-3.mp3"
+  ],
+  "sfx/repair-tick": [
+   "sfx/repair-tick.mp3",
+   "sfx/repair-tick-2.mp3"
+  ],
+  "sfx/armour-hit": [
+   "sfx/armour-hit.mp3",
+   "sfx/armour-hit-2.mp3"
+  ],
+  "sfx/pumps-ready": [
+   "sfx/pumps-ready.mp3",
+   "sfx/pumps-ready-2.mp3"
+  ],
+  "sfx/fireworks": [
+   "sfx/fireworks.mp3",
+   "sfx/fireworks-2.mp3",
+   "sfx/fireworks-3.mp3"
+  ],
+  "sfx/helicopter": [
+   "sfx/helicopter.mp3"
+  ],
+  "sfx/stunt-plane": [
+   "sfx/stunt-plane.mp3"
+  ],
+  "engine/medium-mid-on": [
+   "engine/medium-mid-on.mp3"
+  ],
+  "sfx/countdown-beep": [
+   "sfx/countdown-beep.mp3"
+  ]
+ }
+}
